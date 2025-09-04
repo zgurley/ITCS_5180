@@ -1,3 +1,5 @@
+//Assignment 2, Assingment2, Zachary Gurley & Carson Jones
+
 package com.example.assingment2;
 
 import android.os.Bundle;

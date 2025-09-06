@@ -55,11 +55,23 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     }
 
-    int playerId = 1;
+    int playerId = 0;
     @Override
     public void onClick(View v) {
         ImageView imageView = (ImageView) v;
         CardInfo cardInfo = (CardInfo) imageView.getTag();
         Log.d("Demo", "onClick" + cardInfo);
+
+        if (!cardInfo.getIsFilled()) {
+            Log.d("Demo", "In if block" + playerId);
+            cardInfo.setDrawableId(drawableCardIds[playerId]);
+            imageView.setImageResource(cardInfo.getDrawableId());
+            cardInfo.setIsFilled(true);
+            playerId++;
+            playerId = playerId % 2;
+
+        }
+
+
     }
 }

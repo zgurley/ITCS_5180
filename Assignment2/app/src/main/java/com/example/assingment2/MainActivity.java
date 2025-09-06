@@ -3,7 +3,9 @@
 package com.example.assingment2;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity implements View.OnClickListener{
 
     //TextView textViewGameStatus;
-    private final int[] imageViewCardIds = {R.id.imageViewCard0, R.id.imageViewCard1, R.id.ImageViewCard2, R.id.imageViewCard4, R.id.imageViewCard5, R.id.imageViewCard6, R.id.imageViewCard7, R.id.imageViewCard8};
+    private final int[] imageViewCardIds = {R.id.imageViewCard0, R.id.imageViewCard1, R.id.imageViewCard2, R.id.imageViewCard3, R.id.imageViewCard4, R.id.imageViewCard5, R.id.imageViewCard6, R.id.imageViewCard7, R.id.imageViewCard8};
     private final int[] drawableCardIds = {R.drawable.card1, R.drawable.card2, R.drawable.grid};
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,14 +33,33 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
             @Override
             public void onClick(View v) {
-
+                setupNewGame();
             }
         });
+        setupNewGame();
     }
 
 
+
+    private void setupNewGame() {
+        // Reset grid
+        for (int i = 0; i<imageViewCardIds.length; i++) {
+            int imageViewId = imageViewCardIds[i];
+            int drawableId = drawableCardIds[2];
+
+            CardInfo cardInfo = new CardInfo(imageViewId, drawableId);
+            ImageView imageView = findViewById(imageViewId);
+            imageView.setTag(cardInfo);
+            imageView.setOnClickListener(this);
+        }
+
+    }
+
+    int playerId = 1;
     @Override
     public void onClick(View v) {
-        
+        ImageView imageView = (ImageView) v;
+        CardInfo cardInfo = (CardInfo) imageView.getTag();
+        Log.d("Demo", "onClick" + cardInfo);
     }
 }

@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,7 +18,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     //TextView textViewGameStatus;
     private final int[] imageViewCardIds = {R.id.imageViewCard0, R.id.imageViewCard1, R.id.imageViewCard2, R.id.imageViewCard3, R.id.imageViewCard4, R.id.imageViewCard5, R.id.imageViewCard6, R.id.imageViewCard7, R.id.imageViewCard8};
-    private final int[] drawableCardIds = {R.drawable.card1, R.drawable.card2, R.drawable.grid};
+    private final int[] drawableCardIds = {R.drawable.card1_new, R.drawable.card2_new, R.drawable.grid};
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,9 +50,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
             CardInfo cardInfo = new CardInfo(imageViewId, drawableId);
             ImageView imageView = findViewById(imageViewId);
+            imageView.setImageResource(drawableId);
             imageView.setTag(cardInfo);
             imageView.setOnClickListener(this);
+
+
         }
+        Toast.makeText(getApplicationContext(), "Game Reset", Toast.LENGTH_SHORT).show();
 
     }
 

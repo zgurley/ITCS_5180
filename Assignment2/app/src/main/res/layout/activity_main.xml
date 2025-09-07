@@ -9,7 +9,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/ConstraintLayout1"
-        android:layout_width="409dp"
+        android:layout_width="0dp"
         android:layout_height="100dp"
         android:layout_marginTop="100dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -18,9 +18,20 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
+            android:id="@+id/imageViewCard2"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            android:layout_marginEnd="60dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/grid" />
+
+        <ImageView
             android:id="@+id/imageViewCard0"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            android:layout_marginStart="60dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -28,19 +39,12 @@
 
         <ImageView
             android:id="@+id/imageViewCard1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="@+id/imageViewCard0"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/imageViewCard2"
             app:layout_constraintStart_toEndOf="@+id/imageViewCard0"
-            app:layout_constraintTop_toTopOf="@+id/imageViewCard0"
-            app:srcCompat="@drawable/grid" />
-
-        <ImageView
-            android:id="@+id/imageViewCard2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/imageViewCard1"
+            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -55,27 +59,32 @@
 
         <ImageView
             android:id="@+id/imageViewCard3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            android:layout_marginStart="60dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
 
         <ImageView
             android:id="@+id/imageViewCard4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="@+id/imageViewCard3"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/imageViewCard5"
             app:layout_constraintStart_toEndOf="@+id/imageViewCard3"
-            app:layout_constraintTop_toTopOf="@+id/imageViewCard3"
+            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
 
         <ImageView
             android:id="@+id/imageViewCard5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            android:layout_marginEnd="60dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/imageViewCard4"
+            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -90,27 +99,32 @@
 
         <ImageView
             android:id="@+id/imageViewCard6"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            android:layout_marginStart="60dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
 
         <ImageView
             android:id="@+id/imageViewCard7"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="@+id/imageViewCard6"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/imageViewCard8"
             app:layout_constraintStart_toEndOf="@+id/imageViewCard6"
-            app:layout_constraintTop_toTopOf="@+id/imageViewCard6"
+            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
 
         <ImageView
             android:id="@+id/imageViewCard8"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="228px"
+            android:layout_height="206px"
+            android:layout_marginEnd="60dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/imageViewCard7"
+            app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/grid" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 

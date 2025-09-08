@@ -17,7 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener{
 
-    //TextView textViewGameStatus;
+    // Store grid spaces and available tile options
     private final int[] imageViewCardIds = {R.id.imageViewCard0, R.id.imageViewCard1, R.id.imageViewCard2, R.id.imageViewCard3, R.id.imageViewCard4, R.id.imageViewCard5, R.id.imageViewCard6, R.id.imageViewCard7, R.id.imageViewCard8};
     private final int[] drawableCardIds = {R.drawable.card1_new, R.drawable.card2_new, R.drawable.grid};
     private boolean isGameActive = true;
@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         });
 
 
-
+        // Reset the game when the reset button is clicked
         findViewById(R.id.buttonReset).setOnClickListener(new View.OnClickListener() {
 
             @Override
@@ -59,6 +59,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         // Reset grid
         for (int i = 0; i<imageViewCardIds.length; i++) {
             int imageViewId = imageViewCardIds[i];
+            // drawableCardIds[2] is the blank grid
             int drawableId = drawableCardIds[2];
 
             CardInfo cardInfo = new CardInfo(imageViewId, drawableId);
@@ -88,10 +89,16 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             if (checkWin() == true) {
                 isGameActive = false;
                 Toast.makeText(getApplicationContext(), "Player " + (playerId+1) + " Wins!", Toast.LENGTH_LONG).show();
+                TextView playerView = findViewById(R.id.textView2);
+                playerView.setText("Game Over!");
+                return;
             }
             if (checkTie() == true) {
                 isGameActive = false;
                 Toast.makeText(getApplicationContext(), "The game is a Tie", Toast.LENGTH_LONG).show();
+                TextView playerView = findViewById(R.id.textView2);
+                playerView.setText("Game Over!");
+                return;
             }
 
             playerId++;

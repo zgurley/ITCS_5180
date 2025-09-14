@@ -19,7 +19,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
-        android:id="@+id/buttonSubmitUpdate"
+        android:id="@+id/buttonSubmitEditUser"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
@@ -31,7 +31,7 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <EditText
-        android:id="@+id/editTextTextName"
+        android:id="@+id/editUserTextName"
         android:layout_width="300dp"
         android:layout_height="45dp"
         android:layout_marginTop="10dp"
@@ -43,15 +43,15 @@
         app:layout_constraintTop_toBottomOf="@+id/textViewCreateUser" />
 
     <EditText
-        android:id="@+id/editTextTextEmail"
+        android:id="@+id/editUserTextEmail"
         android:layout_width="300dp"
         android:layout_height="45dp"
         android:layout_marginTop="10dp"
         android:ems="10"
         android:hint="Enter Email"
         android:inputType="text"
-        app:layout_constraintStart_toStartOf="@+id/editTextTextName"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextName" />
+        app:layout_constraintStart_toStartOf="@+id/editUserTextName"
+        app:layout_constraintTop_toBottomOf="@+id/editUserTextName" />
 
     <TextView
         android:id="@+id/textViewName"
@@ -59,8 +59,8 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
         android:text="Name:"
-        app:layout_constraintBottom_toBottomOf="@+id/editTextTextName"
-        app:layout_constraintEnd_toStartOf="@+id/editTextTextName"
+        app:layout_constraintBottom_toBottomOf="@+id/editUserTextName"
+        app:layout_constraintEnd_toStartOf="@+id/editUserTextName"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
@@ -68,30 +68,30 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Email:"
-        app:layout_constraintBottom_toBottomOf="@+id/editTextTextEmail"
+        app:layout_constraintBottom_toBottomOf="@+id/editUserTextEmail"
         app:layout_constraintStart_toStartOf="@+id/textViewName" />
 
     <RadioGroup
         android:id="@+id/radioGroup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toEndOf="@+id/textViewRole"
-        app:layout_constraintTop_toBottomOf="@+id/textViewRole">
+        app:layout_constraintStart_toEndOf="@+id/textViewEditUserRole"
+        app:layout_constraintTop_toBottomOf="@+id/textViewEditUserRole">
 
         <RadioButton
-            android:id="@+id/radioButtonStudent"
+            android:id="@+id/radioButtonStudentUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Student" />
 
         <RadioButton
-            android:id="@+id/radioButtonEmployee"
+            android:id="@+id/radioButtonEmployeeUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Employee" />
 
         <RadioButton
-            android:id="@+id/radioButtonOther"
+            android:id="@+id/radioButtonOtherUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Other" />
@@ -99,7 +99,7 @@
     </RadioGroup>
 
     <TextView
-        android:id="@+id/textViewRole"
+        android:id="@+id/textViewEditUserRole"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"

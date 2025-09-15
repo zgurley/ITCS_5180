@@ -56,7 +56,7 @@ public class UpdateUserActivity extends AppCompatActivity{
             public void onClick(View v) {
                 Intent intent = new Intent(UpdateUserActivity.this, ProfileActivity.class);
                 User user = (User) getIntent().getSerializableExtra("PROFILEDATA");
-                intent.putExtra("PROFILEDATA", user);
+                intent.putExtra("USERDATA", user);
                 startActivity(intent);
                 finish();
             }

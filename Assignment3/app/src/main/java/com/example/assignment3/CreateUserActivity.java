@@ -1,3 +1,4 @@
+// Assignment 3, CreateUserActivity.java, Zachary Gurley & Carson Jones
 package com.example.assignment3;
 
 import android.content.Intent;

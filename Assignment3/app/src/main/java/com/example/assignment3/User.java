@@ -1,3 +1,4 @@
+// Assignment 3, User.java, Zachary Gurley & Carson Jones
 package com.example.assignment3;
 
 import java.io.Serializable;

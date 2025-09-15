@@ -1,3 +1,4 @@
+// Assignment 3, UpdateUserActivity.java, Zachary Gurley & Carson Jones
 package com.example.assignment3;
 
 
@@ -65,10 +66,6 @@ public class UpdateUserActivity extends AppCompatActivity{
         findViewById(R.id.buttonSubmitEditUser).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-//                EditText nameText = findViewById(R.id..);
-//                EditText emailText = findViewById(R.id.editUserTextEmail);
-//                RadioGroup radioGroup = findViewById(R.id.radioGroup);
 
                 String name = nameInput.getText().toString();
                 String email = emailInput.getText().toString();

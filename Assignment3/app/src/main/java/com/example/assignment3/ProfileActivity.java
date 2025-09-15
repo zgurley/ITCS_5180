@@ -1,3 +1,4 @@
+// Assignment 3, ProfileActivity.java, Zachary Gurley & Carson Jones
 package com.example.assignment3;
 
 

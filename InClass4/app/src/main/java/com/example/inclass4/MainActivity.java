@@ -8,7 +8,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity implements WelcomeFragment.WelcomeListener {
+public class MainActivity extends AppCompatActivity implements WelcomeFragment.WelcomeListener, CreateUserFragment.CreateUserListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,5 +25,33 @@ public class MainActivity extends AppCompatActivity implements WelcomeFragment.W
 
 
 
+    }
+
+    @Override
+    public void goToCreateUser() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, new CreateUserFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    /*
+    @Override
+    public void goToProfile(User user) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, ProfileFragment.newInstance(user))
+                .addToBackStack(null)
+                .commit();
+    }
+    */
+
+
+    @Override
+    public void setUser(User user) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.main, ProfileFragment.newInstance(user))
+                .addToBackStack(null)
+                .commit();
     }
 }

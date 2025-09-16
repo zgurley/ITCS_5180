@@ -8,7 +8,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity implements WelcomeFragment.WelcomeListener, CreateUserFragment.CreateUserListener {
+public class MainActivity extends AppCompatActivity implements WelcomeFragment.WelcomeListener, CreateUserFragment.CreateUserListener, ProfileFragment.ProfileListener, EditUserFragment.EditUserListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,23 +35,46 @@ public class MainActivity extends AppCompatActivity implements WelcomeFragment.W
                 .commit();
     }
 
-    /*
-    @Override
-    public void goToProfile(User user) {
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.main, ProfileFragment.newInstance(user))
-                .addToBackStack(null)
-                .commit();
-    }
-    */
 
 
     @Override
     public void setUser(User user) {
         getSupportFragmentManager()
                 .beginTransaction()
+                .replace(R.id.main, ProfileFragment.newInstance(user), "profile")
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void goToUpdate(User user) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.main, EditUserFragment.newInstance(user))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void cancelEdit() {
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void submitEdit(User user) {
+        /*
+        getSupportFragmentManager()
+                .beginTransaction()
                 .replace(R.id.main, ProfileFragment.newInstance(user))
                 .addToBackStack(null)
                 .commit();
+        */
+
+        ProfileFragment profileFragment = (ProfileFragment) getSupportFragmentManager().findFragmentByTag("profile");
+        if (profileFragment != null) {
+            profileFragment.setUser(user);
+            getSupportFragmentManager().popBackStack();
+        }
+
     }
 }

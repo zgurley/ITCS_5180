@@ -1,5 +1,6 @@
 package com.example.inclass4;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -20,6 +21,12 @@ import com.example.inclass4.databinding.FragmentProfileBinding;
 public class ProfileFragment extends Fragment {
 
     private User mUser;
+
+    public void setUser(User user) {
+        if (user != null) {
+            this.mUser = user;
+        }
+    }
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -77,5 +84,24 @@ public class ProfileFragment extends Fragment {
         binding.textViewProfileEmail.setText(mUser.getEmail());
         binding.textViewProfileRole.setText(mUser.getRole());
 
+        binding.buttonProfileUpdate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.goToUpdate(mUser);
+            }
+        });
+
+    }
+
+    ProfileListener mListener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        mListener = (ProfileListener) context;
+    }
+
+    public interface ProfileListener {
+        void goToUpdate(User user);
     }
 }

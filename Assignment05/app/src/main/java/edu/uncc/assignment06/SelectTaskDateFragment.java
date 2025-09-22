@@ -13,6 +13,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CalendarView;
 import android.widget.Toast;
+import java.util.*;
+
+import java.time.LocalDate;
+import java.util.Date;
 
 import edu.uncc.assignment06.databinding.FragmentSelectTaskDateBinding;
 
@@ -25,7 +29,7 @@ public class SelectTaskDateFragment extends Fragment {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    String calendarDate;
+    Date calendarDate;
     String sortDate;
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -89,13 +93,24 @@ public class SelectTaskDateFragment extends Fragment {
         binding.calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
             @Override
             public void onSelectedDayChange(@NonNull CalendarView calendarView, int year, int month, int day) {
-                month = month + 1;
+//                month = month + 1;
 
-                String monthStr = String.format("%02d", month);
-                String dayStr = String.format("%02d", day);
+//                String monthStr = String.format("%02d", month);
+//                String dayStr = String.format("%02d", day);
+//
+//                calendarDate = monthStr + "/" + dayStr + "/" + year;
+//                sortDate = year + "/" + monthStr + "/" + dayStr;
 
-                calendarDate = monthStr + "/" + dayStr + "/" + year;
-                sortDate = year + "/" + monthStr + "/" + dayStr;
+                Calendar calendar = Calendar.getInstance();
+                calendar.set(Calendar.YEAR, year);
+                calendar.set(Calendar.MONTH, month);
+                calendar.set(Calendar.DAY_OF_MONTH, day);
+
+                calendarDate = calendar.getTime();
+                Log.d("TAG", "onSelectedDayChange: " + calendarDate);
+
+
+
             }
         });
 
@@ -124,6 +139,6 @@ public class SelectTaskDateFragment extends Fragment {
 
     public interface SelectTaskDateListener {
         void cancelSelectDate();
-        void submitSelectDate(String date, String sortDate);
+        void submitSelectDate(Date date, String sortDate);
     }
 }

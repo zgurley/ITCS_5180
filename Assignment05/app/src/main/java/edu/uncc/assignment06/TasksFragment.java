@@ -1,7 +1,5 @@
 package edu.uncc.assignment06;
 
-import static edu.uncc.assignment06.MainActivity.index;
-
 import android.content.Context;
 import android.os.Bundle;
 
@@ -100,7 +98,8 @@ public class TasksFragment extends Fragment {
 
     public void updateCard() {
 
-        ArrayList taskList = (ArrayList) getArguments().getSerializable(ARG_PARAM_Task);
+
+        ArrayList taskList = mListener.getList();
         if (taskList.isEmpty()) {
             binding.cardViewTask.setVisibility(View.INVISIBLE);
             binding.textViewTasksCount.setText("You have 0 tasks");
@@ -108,13 +107,13 @@ public class TasksFragment extends Fragment {
             binding.cardViewTask.setVisibility(View.VISIBLE);
             binding.textViewTasksCount.setText("You have " + taskList.size() + " tasks");
 
-            Task currentTask = (Task) taskList.get(index);
+            Task currentTask = (Task) taskList.get(mListener.getIndex());
 
             binding.textViewTaskName.setText(currentTask.getName());
-            binding.textViewTaskDate.setText(currentTask.getDate());
+            binding.textViewTaskDate.setText(currentTask.getDate().toString());
             binding.textViewTaskPriority.setText(currentTask.getPriority());
 
-            binding.textViewTaskOutOf.setText("Task" + (index + 1) + " of " + taskList.size());
+            binding.textViewTaskOutOf.setText("Task" + (mListener.getIndex() + 1) + " of " + taskList.size());
         }
     }
 
@@ -131,5 +130,8 @@ public class TasksFragment extends Fragment {
         void deleteTask();
         void goToNextTask();
         void goToPreviousTask();
+
+        ArrayList<Task> getList();
+        int getIndex();
     }
 }

@@ -24,7 +24,7 @@ import edu.uncc.assignment06.databinding.FragmentCreateTaskBinding;
  */
 public class CreateTaskFragment extends Fragment {
 
-    String date = "N/A";
+    Date date;
     String sortDate;
 
     public CreateTaskFragment() {
@@ -55,8 +55,13 @@ public class CreateTaskFragment extends Fragment {
             @Override
             public void onClick(View view) {
                 String name = binding.editTextTaskName.getText().toString();
-                binding.textViewDate.setText(date);
-                date = binding.textViewDate.getText().toString();
+                if (date != null) {
+                    binding.textViewDate.setText(date.toString());
+                    date.toString();
+                }
+
+
+//                date = binding.textViewDate.getText().toString();
 
                 String priority = "";
 
@@ -72,11 +77,11 @@ public class CreateTaskFragment extends Fragment {
                     Toast.makeText(getActivity(), "Please enter the task name", Toast.LENGTH_SHORT).show();
                 }
 
-                if (date.isBlank() || (date.equals("N/A"))) {
+                if (date == null) {
                     Toast.makeText(getActivity(), "Please select the date for your task", Toast.LENGTH_SHORT).show();
                 }
 
-                if(!name.isBlank() && !date.isBlank() && !(date.equals("N/A")) && !priority.isBlank()) {
+                if(!name.isBlank() && !(date == null) && !priority.isBlank()) {
                     Task task = new Task(name, date, priority, sortDate);
                     mListener.createTask(task);
                 }
@@ -106,10 +111,13 @@ public class CreateTaskFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        binding.textViewDate.setText(date);
+        if (date != null) {
+            binding.textViewDate.setText(date.toString());
+        }
+
     }
 
-    public void setDate(String date, String sortDate){
+    public void setDate(Date date, String sortDate){
         this.date = date;
         this.sortDate = sortDate;
     }

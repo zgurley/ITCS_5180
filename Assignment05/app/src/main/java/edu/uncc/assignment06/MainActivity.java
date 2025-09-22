@@ -12,11 +12,12 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Date;
 
 public class MainActivity extends AppCompatActivity implements TasksFragment.TaskListener, CreateTaskFragment.CreateTaskListener, SelectTaskDateFragment.SelectTaskDateListener {
 
     public ArrayList<Task> taskList = new ArrayList<Task>();
-    static Integer index = null;
+    public Integer index = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +78,16 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
     }
 
     @Override
+    public ArrayList<Task> getList() {
+        return taskList;
+    }
+
+    @Override
+    public int getIndex() {
+        return (int) index;
+    }
+
+    @Override
     public void createTask(Task task) {
         taskList.add(task);
         updateList();
@@ -104,7 +115,7 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
     }
 
     @Override
-    public void submitSelectDate(String date, String sortDate) {
+    public void submitSelectDate(Date date, String sortDate) {
 
         CreateTaskFragment createTaskFragment = (CreateTaskFragment) getSupportFragmentManager().findFragmentByTag("create task");
         if (createTaskFragment != null) {
@@ -121,4 +132,6 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
             }
         });
     }
+
+
 }

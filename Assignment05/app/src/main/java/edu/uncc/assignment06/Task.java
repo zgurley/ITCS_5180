@@ -8,7 +8,6 @@ import java.util.Date;
 public class Task implements Serializable {
     private String name;
     private Date date;
-    private String sortDate;
 
 
 
@@ -17,11 +16,10 @@ public class Task implements Serializable {
     public Task() {
     }
 
-    public Task(String name, Date date, String priority, String sortDate) {
+    public Task(String name, Date date, String priority) {
         this.name = name;
         this.date = date;
         this.priority = priority;
-        this.sortDate = sortDate;
     }
 
     public String getName() {
@@ -48,11 +46,4 @@ public class Task implements Serializable {
         this.priority = priority;
     }
 
-    public String getSortDate() {
-        return sortDate;
-    }
-
-    public void setSortDate(String sortDate) {
-        this.sortDate = sortDate;
-    }
 }

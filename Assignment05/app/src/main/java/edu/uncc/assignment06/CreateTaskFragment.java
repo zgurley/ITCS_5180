@@ -13,7 +13,9 @@ import android.view.ViewGroup;
 import android.widget.RadioButton;
 import android.widget.Toast;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 import edu.uncc.assignment06.databinding.FragmentCreateTaskBinding;
 
@@ -26,6 +28,8 @@ public class CreateTaskFragment extends Fragment {
 
     Date date;
     String sortDate;
+
+    SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
 
     public CreateTaskFragment() {
         // Required empty public constructor
@@ -56,8 +60,8 @@ public class CreateTaskFragment extends Fragment {
             public void onClick(View view) {
                 String name = binding.editTextTaskName.getText().toString();
                 if (date != null) {
-                    binding.textViewDate.setText(date.toString());
-                    date.toString();
+                    binding.textViewDate.setText(sdf.format(date));
+//                    date.toString();
                 }
 
 
@@ -82,7 +86,7 @@ public class CreateTaskFragment extends Fragment {
                 }
 
                 if(!name.isBlank() && !(date == null) && !priority.isBlank()) {
-                    Task task = new Task(name, date, priority, sortDate);
+                    Task task = new Task(name, date, priority);
                     mListener.createTask(task);
                 }
             }
@@ -112,7 +116,7 @@ public class CreateTaskFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (date != null) {
-            binding.textViewDate.setText(date.toString());
+            binding.textViewDate.setText(sdf.format(date));
         }
 
     }

@@ -128,7 +128,7 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
         Collections.sort(taskList, new Comparator<Task>() {
             @Override
             public int compare(Task t1, Task t2) {
-                return t1.getSortDate().compareTo(t2.getSortDate());
+                return t1.getDate().compareTo(t2.getDate()); // Compare Date objects
             }
         });
     }

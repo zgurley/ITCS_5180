@@ -11,7 +11,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 
 import edu.uncc.assignment06.databinding.FragmentTasksBinding;
 
@@ -23,7 +26,7 @@ import edu.uncc.assignment06.databinding.FragmentTasksBinding;
 public class TasksFragment extends Fragment {
 
 
-
+    SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
     private static final String ARG_PARAM_Task = "task";
     private static final String ARG_PARAM2 = "param2";
 
@@ -110,7 +113,8 @@ public class TasksFragment extends Fragment {
             Task currentTask = (Task) taskList.get(mListener.getIndex());
 
             binding.textViewTaskName.setText(currentTask.getName());
-            binding.textViewTaskDate.setText(currentTask.getDate().toString());
+            Date currentDate = currentTask.getDate();
+            binding.textViewTaskDate.setText(sdf.format(currentDate));
             binding.textViewTaskPriority.setText(currentTask.getPriority());
 
             binding.textViewTaskOutOf.setText("Task" + (mListener.getIndex() + 1) + " of " + taskList.size());

@@ -1,5 +1,6 @@
 package edu.uncc.assignment06;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -9,6 +10,10 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RadioButton;
+import android.widget.Toast;
+
+import java.util.Date;
 
 import edu.uncc.assignment06.databinding.FragmentCreateTaskBinding;
 
@@ -19,44 +24,17 @@ import edu.uncc.assignment06.databinding.FragmentCreateTaskBinding;
  */
 public class CreateTaskFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    String date = "N/A";
+    String sortDate;
 
     public CreateTaskFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CreateTaskFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CreateTaskFragment newInstance(String param1, String param2) {
-        CreateTaskFragment fragment = new CreateTaskFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+
     }
 
     FragmentCreateTaskBinding binding;
@@ -72,5 +50,81 @@ public class CreateTaskFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         getActivity().setTitle("Create Task");
+
+        binding.buttonSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String name = binding.editTextTaskName.getText().toString();
+                binding.textViewDate.setText(date);
+                date = binding.textViewDate.getText().toString();
+
+                String priority = "";
+
+                int radioOption = binding.radioGroup.getCheckedRadioButtonId();
+                if (radioOption != -1) {
+                    RadioButton selectedButton = binding.radioGroup.findViewById(radioOption);
+                    priority = selectedButton.getText().toString();
+                } else {
+                    Toast.makeText(getActivity(), "Please select the task priority", Toast.LENGTH_SHORT).show();
+                }
+
+                if (name.isBlank()) {
+                    Toast.makeText(getActivity(), "Please enter the task name", Toast.LENGTH_SHORT).show();
+                }
+
+                if (date.isBlank() || (date.equals("N/A"))) {
+                    Toast.makeText(getActivity(), "Please select the date for your task", Toast.LENGTH_SHORT).show();
+                }
+
+                if(!name.isBlank() && !date.isBlank() && !(date.equals("N/A")) && !priority.isBlank()) {
+                    Task task = new Task(name, date, priority, sortDate);
+                    mListener.createTask(task);
+                }
+            }
+        });
+
+        binding.buttonSetDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mListener.goToSelectTaskDate();
+            }
+        });
+
+        binding.buttonCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mListener.cancelCreateTask();
+            }
+        });
+
+
+
+
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        binding.textViewDate.setText(date);
+    }
+
+    public void setDate(String date, String sortDate){
+        this.date = date;
+        this.sortDate = sortDate;
+    }
+    CreateTaskListener mListener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        mListener = (CreateTaskListener) context;
+    }
+
+    public interface CreateTaskListener {
+        void createTask(Task task);
+        void goToSelectTaskDate();
+        void cancelCreateTask();
+
     }
 }

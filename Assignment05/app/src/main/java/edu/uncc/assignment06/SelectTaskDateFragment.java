@@ -1,14 +1,18 @@
 package edu.uncc.assignment06;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CalendarView;
+import android.widget.Toast;
 
 import edu.uncc.assignment06.databinding.FragmentSelectTaskDateBinding;
 
@@ -21,6 +25,8 @@ public class SelectTaskDateFragment extends Fragment {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+    String calendarDate;
+    String sortDate;
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
@@ -71,5 +77,53 @@ public class SelectTaskDateFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         getActivity().setTitle("Select Task Date");
+
+
+        binding.buttonCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mListener.cancelSelectDate();
+            }
+        });
+
+        binding.calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
+            @Override
+            public void onSelectedDayChange(@NonNull CalendarView calendarView, int year, int month, int day) {
+                month = month + 1;
+
+                String monthStr = String.format("%02d", month);
+                String dayStr = String.format("%02d", day);
+
+                calendarDate = monthStr + "/" + dayStr + "/" + year;
+                sortDate = year + "/" + monthStr + "/" + dayStr;
+            }
+        });
+
+        binding.buttonSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+
+                if (calendarDate == null) {
+                    Toast.makeText(getActivity(), "Please select the date for your task", Toast.LENGTH_SHORT).show();
+                } else {
+                    mListener.submitSelectDate(calendarDate, sortDate);
+                }
+
+            }
+        });
+    }
+
+    SelectTaskDateListener mListener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        mListener = (SelectTaskDateListener) context;
+    }
+
+    public interface SelectTaskDateListener {
+        void cancelSelectDate();
+        void submitSelectDate(String date, String sortDate);
     }
 }

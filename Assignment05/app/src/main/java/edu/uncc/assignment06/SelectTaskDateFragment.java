@@ -93,13 +93,6 @@ public class SelectTaskDateFragment extends Fragment {
         binding.calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
             @Override
             public void onSelectedDayChange(@NonNull CalendarView calendarView, int year, int month, int day) {
-//                month = month + 1;
-
-//                String monthStr = String.format("%02d", month);
-//                String dayStr = String.format("%02d", day);
-//
-//                calendarDate = monthStr + "/" + dayStr + "/" + year;
-//                sortDate = year + "/" + monthStr + "/" + dayStr;
 
                 Calendar calendar = Calendar.getInstance();
                 calendar.set(Calendar.YEAR, year);
@@ -120,7 +113,9 @@ public class SelectTaskDateFragment extends Fragment {
 
 
                 if (calendarDate == null) {
-                    Toast.makeText(getActivity(), "Please select the date for your task", Toast.LENGTH_SHORT).show();
+                    // Toast.makeText(getActivity(), "Please select the date for your task", Toast.LENGTH_SHORT).show();
+                    calendarDate = new Date();
+                    calendarDate.setTime(binding.calendarView.getDate());
                 } else {
                     mListener.submitSelectDate(calendarDate, sortDate);
                 }

@@ -117,7 +117,7 @@ public class TasksFragment extends Fragment {
             binding.textViewTaskDate.setText(sdf.format(currentDate));
             binding.textViewTaskPriority.setText(currentTask.getPriority());
 
-            binding.textViewTaskOutOf.setText("Task" + (mListener.getIndex() + 1) + " of " + taskList.size());
+            binding.textViewTaskOutOf.setText("Task " + (mListener.getIndex() + 1) + " of " + taskList.size());
         }
     }
 

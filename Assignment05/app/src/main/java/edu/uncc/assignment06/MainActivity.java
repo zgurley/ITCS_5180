@@ -115,11 +115,11 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
     }
 
     @Override
-    public void submitSelectDate(Date date, String sortDate) {
+    public void submitSelectDate(Date date) {
 
         CreateTaskFragment createTaskFragment = (CreateTaskFragment) getSupportFragmentManager().findFragmentByTag("create task");
         if (createTaskFragment != null) {
-            createTaskFragment.setDate(date, sortDate);
+            createTaskFragment.setDate(date);
             getSupportFragmentManager().popBackStack();
         }
     }

@@ -12,10 +12,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CalendarView;
-import android.widget.Toast;
+
 import java.util.*;
 
-import java.time.LocalDate;
 import java.util.Date;
 
 import edu.uncc.assignment06.databinding.FragmentSelectTaskDateBinding;
@@ -117,7 +116,7 @@ public class SelectTaskDateFragment extends Fragment {
                     calendarDate = new Date();
                     calendarDate.setTime(binding.calendarView.getDate());
                 } else {
-                    mListener.submitSelectDate(calendarDate, sortDate);
+                    mListener.submitSelectDate(calendarDate);
                 }
 
             }
@@ -134,6 +133,6 @@ public class SelectTaskDateFragment extends Fragment {
 
     public interface SelectTaskDateListener {
         void cancelSelectDate();
-        void submitSelectDate(Date date, String sortDate);
+        void submitSelectDate(Date date);
     }
 }

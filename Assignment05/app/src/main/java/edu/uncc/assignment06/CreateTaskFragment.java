@@ -121,9 +121,8 @@ public class CreateTaskFragment extends Fragment {
 
     }
 
-    public void setDate(Date date, String sortDate){
+    public void setDate(Date date){
         this.date = date;
-        this.sortDate = sortDate;
     }
     CreateTaskListener mListener;
 

@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import edu.charlotte.taskstabapp.models.DataStore;
 import edu.charlotte.taskstabapp.models.Task;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements TasksFragment.TaskFragmentListener {
     //Tasks pre-populated from DataStore
     ArrayList<Task> mTasks = DataStore.getTasks();
     ViewPager2 viewPager;
@@ -70,6 +70,21 @@ public class MainActivity extends AppCompatActivity {
 
 //        getSupportFragmentManager().beginTransaction()
 //                .replace(R.id.main, new TasksFragment()).commit();
+    }
+
+    @Override
+    public void nextTask() {
+
+    }
+
+    @Override
+    public void previousTask() {
+
+    }
+
+    @Override
+    public void deleteTask() {
+
     }
 
     public class ViewPagerAdapter extends FragmentStateAdapter {

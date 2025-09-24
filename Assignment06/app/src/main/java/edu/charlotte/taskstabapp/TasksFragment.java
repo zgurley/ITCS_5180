@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -11,6 +12,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 import edu.charlotte.taskstabapp.databinding.FragmentTasksBinding;
 import edu.charlotte.taskstabapp.models.Task;
@@ -54,7 +57,16 @@ public class TasksFragment extends Fragment {
             mList = (ArrayList<Task>) getArguments().getSerializable(ARG_PARAM_LIST);
         }
 
-        displayCard();
+        if (!mList.isEmpty()) {
+            Collections.sort(mList, new Comparator<Task>() {
+                @Override
+                public int compare(Task t1, Task t2) {
+                    return t1.getDate().compareTo(t2.getDate()); // Compare Date objects
+                }
+            });
+        }
+
+
     }
 
     @Override
@@ -65,16 +77,61 @@ public class TasksFragment extends Fragment {
         return binding.getRoot();
     }
 
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        displayCard();
 
-//    TaskFragmentListener mListener;
-//    @Override
-//    public void onAttach(@NonNull Context context) {
-//        super.onAttach(context);
-//        mListener = (TaskFragmentListener) context;
-//    }
+        // Next Task Button
+        binding.imageViewNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!mList.isEmpty()) {
+                    if (index == mList.size() - 1) {
+                        index = 0;
+                    } else {
+                        index = index + 1;
+                    }
+
+                }
+
+                displayCard();
+            }
+        });
+
+        // Previous Task Button
+        binding.imageViewPrevious.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!mList.isEmpty()) {
+                    if (index == 0) {
+                        index = mList.size() - 1;
+                    } else {
+                        index = index - 1;
+                    }
+
+                }
+
+                displayCard();
+            }
+        });
+
+        // Delete Task Button
+
+
+    }
+
+    TaskFragmentListener mListener;
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        mListener = (TaskFragmentListener) context;
+    }
 
     public interface TaskFragmentListener {
-
+        void nextTask();
+        void previousTask();
+        void deleteTask();
     }
 
     private void displayCard() {

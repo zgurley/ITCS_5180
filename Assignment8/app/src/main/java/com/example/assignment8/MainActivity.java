@@ -10,10 +10,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 
+import com.example.assignment8.fragments.AddTaskFragment;
+import com.example.assignment8.fragments.TaskDetailsFragment;
+import com.example.assignment8.fragments.TasksFragment;
 import com.example.assignment8.models.Data;
 import com.example.assignment8.models.Task;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener {
     private ArrayList<Task> mTasks = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,5 +29,44 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         mTasks.addAll(Data.sampleTestTasks); //adding for testing
+
+
+            getSupportFragmentManager().beginTransaction()
+                    .add(R.id.main, new TasksFragment())
+                    .commit();
+
+
     }
+
+    @Override
+    public ArrayList<Task> getAllTasks() {
+        return mTasks;
+    }
+
+    @Override
+    public void gotoAddTask() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, new AddTaskFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void gotoTaskDetails(Task task) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, TaskDetailsFragment.newInstance(task))
+                .addToBackStack(null)
+                .commit();
+    }
+    @Override
+    public void clearAllTask() {
+        mTasks.clear();
+    }
+
+    @Override
+    public void deleteTask(Task task) {
+        mTasks.remove(task);
+    }
+
+
 }

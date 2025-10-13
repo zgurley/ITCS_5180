@@ -15,20 +15,16 @@ import android.view.ViewGroup;
 
 import java.util.ArrayList;
 
-import com.example.assignment8.TaskAdapater;
 import com.example.assignment8.databinding.FragmentTasksBinding;
+import com.example.assignment8.databinding.TaskListItemBinding;
 import com.example.assignment8.models.Task;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link TasksFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+
 public class TasksFragment extends Fragment {
     RecyclerView recyclerView;
     private ArrayList<Task> mTasks = new ArrayList<>();
     FragmentTasksBinding binding;
-    //TaskAdapater taskAdapater;
+
 
     public TasksFragment() {
         // Required empty public constructor
@@ -50,6 +46,8 @@ public class TasksFragment extends Fragment {
 
     }
 
+
+    TaskAdapter taskAdapter;
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -60,15 +58,15 @@ public class TasksFragment extends Fragment {
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        //taskAdapater = new TaskAdapater(mTasks, this);
-        //recyclerView.setAdapter(taskAdapater);
+        taskAdapter = new TaskAdapter();
+        recyclerView.setAdapter(taskAdapter);
 
 
         binding.buttonClearAll.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 mListener.clearAllTask();
-                //taskAdapater.notifyDataSetChanged();
+                taskAdapter.notifyDataSetChanged();
             }
         });
 
@@ -104,24 +102,50 @@ public class TasksFragment extends Fragment {
         @NonNull
         @Override
         public TaskViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
-            return null;
+            TaskListItemBinding binding = TaskListItemBinding.inflate(getLayoutInflater(), parent,false);
+            return new TaskViewHolder(binding);
         }
 
         @Override
         public void onBindViewHolder(@NonNull TaskViewHolder holder, int position) {
-
+            Task task = mTasks.get(position);
+            holder.setupUI(task);
         }
 
         @Override
         public int getItemCount() {
-            return 0;
+            return mTasks.size();
         }
 
         class TaskViewHolder extends RecyclerView.ViewHolder {
+            TaskListItemBinding mBinding;
+            public TaskViewHolder(TaskListItemBinding binding) {
+                super(binding.getRoot());
+                mBinding = binding;
+            }
 
-            public TaskViewHolder(@NonNull View itemView) {
-                super(itemView);
+
+            public void setupUI(Task task) {
+                mBinding.textViewName.setText(task.getName());
+                mBinding.textViewCategory.setText(task.getCategory());
+                mBinding.textViewPriority.setText(String.valueOf(task.getPriority()));
+
+                mBinding.imageView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mListener.deleteTask(task);
+                        taskAdapter.notifyDataSetChanged();
+                    }
+                });
+
+                mBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mListener.gotoTaskDetails(task);
+                    }
+                });
+
+
             }
         }
     }

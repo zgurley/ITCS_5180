@@ -53,10 +53,13 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
 
     @Override
     public void gotoTaskDetails(Task task) {
+        /*
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main, TaskDetailsFragment.newInstance(task))
                 .addToBackStack(null)
                 .commit();
+                */
+
     }
     @Override
     public void clearAllTask() {

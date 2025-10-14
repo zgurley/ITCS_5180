@@ -71,6 +71,8 @@ public class GenresFragment extends Fragment {
         mListener = (GenreFragmentListener) context;
     }
 
+
+
     public  interface  GenreFragmentListener {
         void goToGenre(String genre);
     }

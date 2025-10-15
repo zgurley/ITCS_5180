@@ -149,7 +149,8 @@ public class TasksFragment extends Fragment {
             public void setupUI(Task task) {
                 mBinding.textViewName.setText(task.getName());
                 mBinding.textViewCategory.setText(task.getCategory());
-                mBinding.textViewPriority.setText(String.valueOf(task.getPriority()));
+                //mBinding.textViewPriority.setText(String.valueOf(task.getPriority()));
+                mBinding.textViewPriority.setText(task.getPriorityStr());
 
                 mBinding.imageView.setOnClickListener(new View.OnClickListener() {
                     @Override

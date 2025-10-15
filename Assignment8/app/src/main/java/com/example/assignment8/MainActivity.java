@@ -1,6 +1,7 @@
 package com.example.assignment8;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,12 +13,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 import com.example.assignment8.fragments.AddTaskFragment;
+import com.example.assignment8.fragments.SelectCategoryFragment;
+import com.example.assignment8.fragments.SelectPriorityFragment;
 import com.example.assignment8.fragments.TaskDetailsFragment;
 import com.example.assignment8.fragments.TasksFragment;
 import com.example.assignment8.models.Data;
 import com.example.assignment8.models.Task;
 
-public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener, TaskDetailsFragment.FragmentDetailsListener {
+public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener, TaskDetailsFragment.FragmentDetailsListener, AddTaskFragment.AddTaskListener, SelectPriorityFragment.PriorityFragmentListener {
     private ArrayList<Task> mTasks = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,7 +50,7 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
     @Override
     public void gotoAddTask() {
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.main, new AddTaskFragment())
+                .replace(R.id.main, new AddTaskFragment(),"AddTask")
                 .addToBackStack(null)
                 .commit();
     }
@@ -99,4 +102,41 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
     }
 
 
+    @Override
+    public void goToCategory() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, new SelectCategoryFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void goToPriority() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, new SelectPriorityFragment())
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void submitTask(Task task) {
+
+    }
+
+
+    @Override
+    public void submitPriority(String priorityStr, int priority) {
+        AddTaskFragment addTaskFragment = (AddTaskFragment) getSupportFragmentManager().findFragmentByTag("AddTask");
+
+        if (addTaskFragment != null) {
+            Log.d("TEST", "Fragment found, updating task priority");
+            addTaskFragment.updateTaskPriority(priorityStr, priority);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void cancelPriority() {
+        getSupportFragmentManager().popBackStack();
+    }
 }

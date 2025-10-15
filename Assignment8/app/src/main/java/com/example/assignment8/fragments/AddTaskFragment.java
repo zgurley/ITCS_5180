@@ -6,9 +6,12 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +19,8 @@ import android.view.ViewGroup;
 import com.example.assignment8.R;
 import com.example.assignment8.databinding.FragmentAddTaskBinding;
 import com.example.assignment8.models.Task;
+
+import java.util.ArrayList;
 
 
 /**
@@ -28,6 +33,9 @@ public class AddTaskFragment extends Fragment {
    FragmentAddTaskBinding binding;
    Task mTask;
 
+
+
+
     public AddTaskFragment() {
         // Required empty public constructor
     }
@@ -37,6 +45,7 @@ public class AddTaskFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
     }
 
     @Override
@@ -49,6 +58,9 @@ public class AddTaskFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+
+
 
         binding.buttonSelectCategory.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -72,6 +84,33 @@ public class AddTaskFragment extends Fragment {
         });
 
         
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mTask != null) {
+            binding.textViewPriority.setText(mTask.getPriorityStr());
+            binding.textViewCategory.setText(mTask.getCategory());
+        }
+
+    }
+
+    public void updateTaskPriority(String priorityStr, int priority) {
+        Log.d("AddTaskFragment", "updateTaskPriority called with: " + priorityStr + " (" + priority + ")");
+        if (binding == null) {
+            Log.e("AddTaskFragment", "binding is null!");
+        }
+
+        if (mTask != null) {
+            mTask.setPriority(priority);
+            mTask.setPriorityStr(priorityStr);
+
+        } else {
+            mTask = new Task();
+            mTask.setPriority(priority);
+            mTask.setPriorityStr(priorityStr);
+        }
     }
 
     AddTaskListener mListener;

@@ -15,6 +15,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.example.assignment8.R;
 import com.example.assignment8.databinding.FragmentAddTaskBinding;
@@ -65,6 +66,7 @@ public class AddTaskFragment extends Fragment {
         binding.buttonSelectCategory.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
                 mListener.goToCategory();
             }
         });
@@ -72,6 +74,7 @@ public class AddTaskFragment extends Fragment {
         binding.buttonSelectPriority.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
                 mListener.goToPriority();
             }
         });
@@ -79,7 +82,29 @@ public class AddTaskFragment extends Fragment {
         binding.buttonSubmit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                mListener.submitTask(mTask);
+                Log.d("Test", "onClick: " + mTask.getName());
+
+                if (binding.editTextName.getText().toString().isEmpty()) {
+                    Toast.makeText(getContext(), "Please enter a name for your task", Toast.LENGTH_SHORT).show();
+                } else {
+                    mTask.setName(binding.editTextName.getText().toString());
+                }
+
+                if (mTask.getPriorityStr() == null) {
+                    Toast.makeText(getContext(), "Please select a priority for your task", Toast.LENGTH_SHORT).show();
+                }
+
+                if (mTask.getCategory() == null) {
+                    Toast.makeText(getContext(), "Please select a category for your task", Toast.LENGTH_SHORT).show();
+                }
+
+                if (!binding.editTextName.getText().toString().isEmpty() && !(mTask.getPriorityStr() == null) && !(mTask.getCategory() == null)) {
+                    mListener.submitTask(mTask);
+                }
+
+
+
+
             }
         });
 
@@ -110,6 +135,20 @@ public class AddTaskFragment extends Fragment {
             mTask = new Task();
             mTask.setPriority(priority);
             mTask.setPriorityStr(priorityStr);
+        }
+    }
+
+    public void updateTaskCategory(String category) {
+        if (binding == null) {
+            Log.e("AddTaskFragment", "binding is null!");
+        }
+
+        if (mTask != null) {
+            mTask.setCategory(category);
+
+        } else {
+            mTask = new Task();
+            mTask.setCategory(category);
         }
     }
 

@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import com.example.assignment8.R;
 import com.example.assignment8.databinding.FragmentSelectPriorityBinding;
 import com.example.assignment8.databinding.TaskListItemBinding;
+import com.example.assignment8.models.Data;
 import com.example.assignment8.models.Task;
 
 import com.example.assignment8.databinding.SelectionListItemBinding;
@@ -73,11 +74,9 @@ public class SelectPriorityFragment extends Fragment {
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
 
-        mPriorities.add("Very Low");
-        mPriorities.add("Low");
-        mPriorities.add("Medium");
-        mPriorities.add("High");
-        mPriorities.add("Very High");
+        for (String priority: Data.priorities) {
+            mPriorities.add(priority);
+        }
     }
 
     @Override

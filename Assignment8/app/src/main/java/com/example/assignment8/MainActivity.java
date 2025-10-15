@@ -20,7 +20,7 @@ import com.example.assignment8.fragments.TasksFragment;
 import com.example.assignment8.models.Data;
 import com.example.assignment8.models.Task;
 
-public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener, TaskDetailsFragment.FragmentDetailsListener, AddTaskFragment.AddTaskListener, SelectPriorityFragment.PriorityFragmentListener {
+public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener, TaskDetailsFragment.FragmentDetailsListener, AddTaskFragment.AddTaskListener, SelectPriorityFragment.PriorityFragmentListener, SelectCategoryFragment.SelectCategoryFragmentListener {
     private ArrayList<Task> mTasks = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -120,7 +120,9 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
 
     @Override
     public void submitTask(Task task) {
+        mTasks.add(task);
 
+        getSupportFragmentManager().popBackStack();
     }
 
 
@@ -137,6 +139,21 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
 
     @Override
     public void cancelPriority() {
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void submitCategory(String category) {
+        AddTaskFragment addTaskFragment = (AddTaskFragment) getSupportFragmentManager().findFragmentByTag("AddTask");
+
+        if (addTaskFragment != null) {
+            addTaskFragment.updateTaskCategory(category);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void cancelCategory() {
         getSupportFragmentManager().popBackStack();
     }
 }

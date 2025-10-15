@@ -16,7 +16,7 @@ import com.example.assignment8.fragments.TasksFragment;
 import com.example.assignment8.models.Data;
 import com.example.assignment8.models.Task;
 
-public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener {
+public class MainActivity extends AppCompatActivity implements TasksFragment.TasksListener, TaskDetailsFragment.FragmentDetailsListener {
     private ArrayList<Task> mTasks = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,12 +53,12 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
 
     @Override
     public void gotoTaskDetails(Task task) {
-        /*
+
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main, TaskDetailsFragment.newInstance(task))
                 .addToBackStack(null)
                 .commit();
-                */
+
 
     }
     @Override
@@ -67,9 +67,18 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
     }
 
     @Override
+    public void goBack() {
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
     public void deleteTask(Task task) {
         mTasks.remove(task);
+        getSupportFragmentManager().popBackStack();
     }
+
+
+
 
 
 }

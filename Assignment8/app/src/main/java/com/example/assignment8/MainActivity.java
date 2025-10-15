@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 import com.example.assignment8.fragments.AddTaskFragment;
 import com.example.assignment8.fragments.TaskDetailsFragment;
@@ -77,8 +78,25 @@ public class MainActivity extends AppCompatActivity implements TasksFragment.Tas
         getSupportFragmentManager().popBackStack();
     }
 
+    @Override
+    public void sortAscending() {
+        mTasks.sort(new Comparator<Task>() {
+            @Override
+            public int compare(Task o1, Task o2) {
+                return o1.getPriority() - o2.getPriority();
+            }
+        });
+    }
 
-
+    @Override
+    public void sortDescending() {
+        mTasks.sort(new Comparator<Task>() {
+            @Override
+            public int compare(Task o1, Task o2) {
+                return (o1.getPriority() - o2.getPriority()) * -1;
+            }
+        });
+    }
 
 
 }

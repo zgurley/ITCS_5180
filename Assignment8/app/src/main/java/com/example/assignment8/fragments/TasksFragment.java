@@ -77,6 +77,24 @@ public class TasksFragment extends Fragment {
             }
         });
 
+        binding.imageViewSortAsc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.sortAscending();
+                taskAdapter.notifyDataSetChanged();
+                binding.textViewSortIndicator.setText("Sort by Priority (ASC)");
+            }
+        });
+
+        binding.imageViewSortDesc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.sortDescending();
+                taskAdapter.notifyDataSetChanged();
+                binding.textViewSortIndicator.setText("Sort by Priority (DESC)");
+            }
+        });
+
     }
 
     TasksListener mListener;
@@ -94,6 +112,9 @@ public class TasksFragment extends Fragment {
         void gotoTaskDetails(Task task);
         void clearAllTask();
         void deleteTask(Task task);
+
+        void sortAscending();
+        void sortDescending();
     }
 
     class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {

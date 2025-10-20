@@ -1,5 +1,6 @@
 package edu.charlotte.assignment10.fragments;
 
+import static java.lang.Boolean.FALSE;
 import static java.util.Arrays.asList;
 
 import android.content.Context;
@@ -33,6 +34,9 @@ public class UsersFragment extends Fragment {
 
     FragmentUsersBinding binding;
     ArrayList<User> mUsers = new ArrayList<>();
+    ArrayList<User> constantUsers = new ArrayList<>();
+
+    ArrayList<User> filteredUsers = new ArrayList<>();
 
     RecyclerView recyclerView;
     UsersAdapter usersAdapter;
@@ -43,7 +47,9 @@ public class UsersFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentUsersBinding.inflate(inflater, container, false);
+        binding.imageView2.setVisibility(View.INVISIBLE);
         return binding.getRoot();
+
     }
 
     @Override
@@ -52,8 +58,14 @@ public class UsersFragment extends Fragment {
         if (sortString != null) {
             binding.textViewSort.setText(sortString);
         }
+        if (filterString != null) {
+            binding.textViewFilter.setText(filterString);
+        }
         getActivity().setTitle("Users");
         mUsers = mListener.getAllUsers();
+        constantUsers = mListener.getAllUsers();
+
+        Log.d("TAG", "onViewCreated: " + constantUsers.size());
         binding.buttonClearAll.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -118,8 +130,8 @@ public class UsersFragment extends Fragment {
 
     public void applySort(@Nullable String criteria) {
 
-        if (criteria == null) {
-            mUsers.clear();
+        if (criteria == null) { // fix
+//            mUsers.clear();
             mUsers = mListener.getAllUsers();
             usersAdapter.notifyDataSetChanged();
             sortString = "No Sort";
@@ -222,6 +234,48 @@ public class UsersFragment extends Fragment {
             sortString = "Name (DESC)";
             return;
         }
+    }
+
+    public void applyFilter(String filterType, String filterValue) {
+        binding.imageView2.setVisibility(View.INVISIBLE);
+        filteredUsers.clear();
+
+        for (User user : mUsers) {
+            if (filterType.equals("Name")) {
+                filterString = "Name (" + filterValue + ")";
+            } else if (filterType.equals("Age")) {
+                filterString = "Age (" + filterValue + ")";
+            }
+            if ((filterType.equals("Name") && user.getName().startsWith(filterValue) || user.getName().startsWith(filterValue.toLowerCase()))) {
+                filteredUsers.add(user);
+
+            } else if (filterType.equals("Age") && user.getAgeGroup().equals(filterValue)) {
+                filteredUsers.add(user);
+
+            }
+        }
+
+//        binding.textViewFilterIndicator.setText(filterType + " (" + filterValue + ")");
+        usersAdapter.notifyDataSetChanged();
+    }
+
+    // For int-based filter (feeling image)
+    public void applyFilter(String filterType, int imageId) {
+        binding.imageView2.setVisibility(View.VISIBLE);
+        binding.imageView2.setImageResource(imageId);
+        filterString = "Feeling";
+        filteredUsers.clear();
+
+        if (filterType.equals("Feeling")) {
+            for (User user : mUsers) {
+                if (user.getMood().getImageResourceId() == imageId) {
+                    filteredUsers.add(user);
+                }
+            }
+        }
+
+//        binding.textViewFilterIndicator.setText(filterType + " Filter");
+        usersAdapter.notifyDataSetChanged();
     }
 
     class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UsersViewHolder> {

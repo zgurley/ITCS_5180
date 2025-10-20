@@ -23,7 +23,7 @@ import edu.charlotte.assignment10.models.Mood;
 import edu.charlotte.assignment10.models.User;
 
 public class MainActivity extends AppCompatActivity implements UsersFragment.UsersListener, ProfileFragment.ProfileListener,
-        AddUserFragment.AddUserListener, SelectAgeGroupFragment.SelectAgeGroupListener, SelectMoodFragment.SelectMoodListener, SortFragment.SortListener {
+        AddUserFragment.AddUserListener, SelectAgeGroupFragment.SelectAgeGroupListener, SelectMoodFragment.SelectMoodListener, SortFragment.SortListener, FilterFragment.FilterListener {
     ArrayList<User> mUsers = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -167,5 +167,37 @@ public class MainActivity extends AppCompatActivity implements UsersFragment.Use
             fragment.applySort(null);
         }
         getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void onFilterSelected(String category, String criteria) {
+        UsersFragment fragment = (UsersFragment) getSupportFragmentManager().findFragmentByTag("UsersFragment");
+        if(fragment != null) {
+            fragment.applyFilter(category, criteria);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void onFilterSelected(String category, Integer imageID) {
+        UsersFragment fragment = (UsersFragment) getSupportFragmentManager().findFragmentByTag("UsersFragment");
+        if(fragment != null) {
+            fragment.applyFilter(category, imageID);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void onFilterCancel() {
+        UsersFragment fragment = (UsersFragment) getSupportFragmentManager().findFragmentByTag("UsersFragment");
+        if(fragment != null) {
+            fragment.applyFilter("none", "none");
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public ArrayList<User> getAllUsersFilter() {
+        return mUsers;
     }
 }

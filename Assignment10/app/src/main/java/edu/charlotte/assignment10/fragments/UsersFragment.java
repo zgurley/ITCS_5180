@@ -352,6 +352,15 @@ public class UsersFragment extends Fragment {
                         mListener.gotoUserProfile(user);
                     }
                 });
+
+                mBinding.imageViewDelete.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mUsers.remove(user);
+                        filteredUsers.remove(user);
+                        notifyDataSetChanged();
+                    }
+                });
             }
         }
 

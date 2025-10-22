@@ -86,8 +86,12 @@ public class FilterFragment extends Fragment {
         ageRecyclerView.setAdapter(ageAdapter);
         feelingRecyclerView.setAdapter(feelingAdapter);
 
-
-
+        binding.buttonClearFilter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.onFilterSelected("null", "null");
+            }
+        });
 
     }
 

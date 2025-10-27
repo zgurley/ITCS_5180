@@ -44,6 +44,8 @@ public class UsersFragment extends Fragment {
     String sortString;
     String filterString;
 
+    boolean isFilterActive = false;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentUsersBinding.inflate(inflater, container, false);
@@ -55,6 +57,7 @@ public class UsersFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
         if (sortString != null) {
             binding.textViewSort.setText(sortString);
         }
@@ -130,6 +133,13 @@ public class UsersFragment extends Fragment {
 
     public void applySort(@Nullable String criteria) {
 
+        ArrayList<User> sortList;
+        if (isFilterActive) {
+            sortList = filteredUsers;
+        } else {
+            sortList = mUsers;
+        }
+
         if (criteria == null) { // fix
 //            mUsers.clear();
             mUsers = mListener.getAllUsers();
@@ -142,7 +152,7 @@ public class UsersFragment extends Fragment {
             String[] ageOrder = Data.getAgeGroups();
             ArrayList<String> ageList = new ArrayList<>(java.util.Arrays.asList(ageOrder)); // chatGPT method to search for index
 
-            mUsers.sort(new Comparator<User>() {
+            sortList.sort(new Comparator<User>() {
                 @Override
                 public int compare(User o1, User o2) {
                     int index1 = ageList.indexOf(o1.getAgeGroup());
@@ -160,7 +170,7 @@ public class UsersFragment extends Fragment {
             String[] ageOrder = Data.getAgeGroups();
             ArrayList<String> ageList = new ArrayList<>(java.util.Arrays.asList(ageOrder)); // chatGPT method to search for index
 
-            mUsers.sort(new Comparator<User>() {
+            sortList.sort(new Comparator<User>() {
                 @Override
                 public int compare(User o1, User o2) {
                     int index1 = ageList.indexOf(o1.getAgeGroup());
@@ -178,7 +188,7 @@ public class UsersFragment extends Fragment {
             Mood[] moodOrder = Data.getMoods();
             ArrayList<Mood> moodList = new ArrayList<>(java.util.Arrays.asList(moodOrder));
 
-            mUsers.sort(new Comparator<User>() {
+            sortList.sort(new Comparator<User>() {
                 @Override
                 public int compare(User o1, User o2) {
                     int index1 = moodList.indexOf(o1.getMood());
@@ -196,7 +206,7 @@ public class UsersFragment extends Fragment {
             Mood[] moodOrder = Data.getMoods();
             ArrayList<Mood> moodList = new ArrayList<>(java.util.Arrays.asList(moodOrder));
 
-            mUsers.sort(new Comparator<User>() {
+            sortList.sort(new Comparator<User>() {
                 @Override
                 public int compare(User o1, User o2) {
                     int index1 = moodList.indexOf(o1.getMood());
@@ -211,7 +221,7 @@ public class UsersFragment extends Fragment {
         }
 
         if (criteria.equals("NameAsc")) {
-            mUsers.sort(new Comparator<User>() {
+            sortList.sort(new Comparator<User>() {
                 @Override
                 public int compare(User o1, User o2) {
                     return o1.getName().compareTo(o2.getName());
@@ -224,7 +234,7 @@ public class UsersFragment extends Fragment {
         }
 
         if (criteria.equals("NameDesc")) {
-            mUsers.sort(new Comparator<User>() {
+            sortList.sort(new Comparator<User>() {
                 @Override
                 public int compare(User o1, User o2) {
                     return o2.getName().compareTo(o1.getName());
@@ -239,6 +249,11 @@ public class UsersFragment extends Fragment {
     public void applyFilter(String filterType, String filterValue) {
         binding.imageView2.setVisibility(View.INVISIBLE);
         filteredUsers.clear();
+        isFilterActive = true;
+
+        if (filterType.equals("null")) {
+            clearFilter();
+        }
 
         for (User user : mUsers) {
             if (filterType.equals("Name")) {
@@ -259,12 +274,21 @@ public class UsersFragment extends Fragment {
         usersAdapter.notifyDataSetChanged();
     }
 
+    public void clearFilter() {
+        isFilterActive = false;
+        filteredUsers.clear();
+        filterString = "No Filter";
+        binding.imageView2.setVisibility(View.INVISIBLE);
+        usersAdapter.notifyDataSetChanged();
+    }
+
     // For int-based filter (feeling image)
     public void applyFilter(String filterType, int imageId) {
         binding.imageView2.setVisibility(View.VISIBLE);
         binding.imageView2.setImageResource(imageId);
         filterString = "Feeling";
         filteredUsers.clear();
+        isFilterActive = true;
 
         if (filterType.equals("Feeling")) {
             for (User user : mUsers) {
@@ -273,6 +297,8 @@ public class UsersFragment extends Fragment {
                 }
             }
         }
+
+        Log.d("TAG", "applyFilter: " + filteredUsers.size());
 
 //        binding.textViewFilterIndicator.setText(filterType + " Filter");
         usersAdapter.notifyDataSetChanged();
@@ -289,13 +315,23 @@ public class UsersFragment extends Fragment {
 
         @Override
         public void onBindViewHolder(@NonNull UsersViewHolder holder, int position) {
-            User user = mUsers.get(position);
+            User user;
+
+            if (isFilterActive) {
+                user = filteredUsers.get(position);
+            } else {
+                user = mUsers.get(position);
+            }
             holder.SetupUI(user);
         }
 
         @Override
         public int getItemCount() {
-            return mUsers.size();
+            if (isFilterActive) {
+                return filteredUsers.size();
+            } else {
+                return mUsers.size();
+            }
         }
 
         class UsersViewHolder extends RecyclerView.ViewHolder {
@@ -316,10 +352,18 @@ public class UsersFragment extends Fragment {
                         mListener.gotoUserProfile(user);
                     }
                 });
+
+                mBinding.imageViewDelete.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mUsers.remove(user);
+                        filteredUsers.remove(user);
+                        notifyDataSetChanged();
+                    }
+                });
             }
         }
 
 
     }
-
 }

@@ -6,12 +6,14 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.room.Room;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import edu.charlotte.assignment11.R;
 import edu.charlotte.assignment11.databinding.FragmentTaskDetailsBinding;
+import edu.charlotte.assignment11.models.AppDatabase;
 import edu.charlotte.assignment11.models.Task;
 
 public class TaskDetailsFragment extends Fragment {
@@ -22,6 +24,8 @@ public class TaskDetailsFragment extends Fragment {
     public TaskDetailsFragment() {
         // Required empty public constructor
     }
+
+
 
     public static TaskDetailsFragment newInstance(Task task) {
         TaskDetailsFragment fragment = new TaskDetailsFragment();
@@ -48,6 +52,12 @@ public class TaskDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        binding.textViewCategory.setText(mTask.getCategory());
+        binding.textViewPriority.setText(mTask.getPriority());
+        binding.textViewName.setText(mTask.getName());
+
+
         binding.buttonBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -58,7 +68,7 @@ public class TaskDetailsFragment extends Fragment {
         binding.imageViewDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                mListener.onTaskDeleted(mTask);
             }
         });
     }

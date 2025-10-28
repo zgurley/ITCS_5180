@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ListView;
 
 import edu.charlotte.assignment11.R;
 import edu.charlotte.assignment11.databinding.FragmentSelectCategoryBinding;
@@ -25,6 +26,7 @@ public class SelectCategoryFragment extends Fragment {
 
     FragmentSelectCategoryBinding binding;
     ArrayAdapter<String> adapter;
+    ListView listview;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {

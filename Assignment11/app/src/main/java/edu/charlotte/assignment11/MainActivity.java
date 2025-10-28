@@ -24,6 +24,8 @@ import edu.charlotte.assignment11.models.Task;
 
 public class MainActivity extends AppCompatActivity implements SelectPriorityFragment.SelectPriorityListener, SelectCategoryFragment.SelectCategoryListener,
         AddTaskFragment.AddTaskListener, TasksFragment.TasksListener, TaskDetailsFragment.TaskDetailsListener {
+    AppDatabase db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,18 +37,27 @@ public class MainActivity extends AppCompatActivity implements SelectPriorityFra
             return insets;
         });
 
-        AppDatabase db= Room.databaseBuilder(this, AppDatabase.class, "task.db")
+
+
+        db = Room.databaseBuilder(this, AppDatabase.class, "task.db")
                 .allowMainThreadQueries()
                 .fallbackToDestructiveMigration()
                 .build();
 
+
+
+
         String[] dataList = Data.categories;
         Priority[] priorityList = Data.priorities;
 
-        db.taskDao().insertAll(new Task(dataList[0], priorityList[0], "Clean the clothes"),
-                new Task(dataList[1], priorityList[1], "Fold the clothes"),
-                new Task(dataList[2], priorityList[2], "Burn the clothes"));
 
+        ///*
+        db.taskDao().insertAll(new Task(dataList[0], priorityList[0].getName(), "Clean the clothes", priorityList[0].getLevel()),
+                new Task(dataList[1], priorityList[1].getName(), "Fold the clothes", priorityList[1].getLevel()),
+                new Task(dataList[2], priorityList[2].getName(), "Burn the clothes", priorityList[2].getLevel()));
+
+
+         //*/
         Log.d("TAG", "onCreate: " + db.taskDao().getAll());
 
         getSupportFragmentManager().beginTransaction()
@@ -92,17 +103,25 @@ public class MainActivity extends AppCompatActivity implements SelectPriorityFra
 
     @Override
     public void onTaskAdded(Task task) {
+        db.taskDao().insertAll(task);
         getSupportFragmentManager().popBackStack();
+
     }
 
     @Override
     public void onTaskDeleted(Task task) {
+        db.taskDao().delete(task);
         getSupportFragmentManager().popBackStack();
     }
 
     @Override
     public void onCancelSelection() {
         getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public ArrayList<Task> getAllTasks() {
+        return null;
     }
 
     @Override
@@ -119,5 +138,25 @@ public class MainActivity extends AppCompatActivity implements SelectPriorityFra
                 .replace(R.id.main, TaskDetailsFragment.newInstance(task))
                 .addToBackStack(null)
                 .commit();
+    }
+
+    @Override
+    public void clearAllTask() {
+
+    }
+
+    @Override
+    public void deleteTask(Task task) {
+
+    }
+
+    @Override
+    public void sortAscending() {
+
+    }
+
+    @Override
+    public void sortDescending() {
+
     }
 }

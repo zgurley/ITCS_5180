@@ -17,6 +17,13 @@ public interface TaskDao {
     @Query("SELECT * from tasks WHERE id = :id limit 1")
     Task findById(long id);
 
+    @Query("SELECT * FROM tasks ORDER BY priorityInt ASC")
+    List<Task> sortASC();
+
+    @Query("SELECT * FROM tasks ORDER BY priorityInt DESC")
+    List<Task> sortDESC();
+
+
     @Update
     void update(Task task);
 

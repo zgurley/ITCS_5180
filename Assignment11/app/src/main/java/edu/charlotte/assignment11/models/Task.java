@@ -17,23 +17,67 @@ public class Task implements Serializable {
     @ColumnInfo
     public String name;
     @ColumnInfo
-    public Priority priority;
+    public String priority;
+    @ColumnInfo
+    public int priorityInt;
 
     public Task() {
     }
 
-    public Task(String category, Priority priority, String name) {
+    public Task(String category, String priority, String name, int priorityInt) {
         this.category = category;
         this.priority = priority;
         this.name = name;
+        this.priorityInt = priorityInt;
 
     }
 
-    public Task(long id, String category, String name, Priority priority) {
+    public Task(long id, String category, String name, String priority, int priorityInt) {
         this.id = id;
         this.category = category;
         this.name = name;
         this.priority = priority;
+        this.priorityInt = priorityInt;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+
+    public int getPriorityInt() {
+        return priorityInt;
+    }
+
+    public void setPriorityInt(int priorityInt) {
+        this.priorityInt = priorityInt;
     }
 
     @Override
@@ -43,6 +87,7 @@ public class Task implements Serializable {
                 ", category='" + category + '\'' +
                 ", name='" + name + '\'' +
                 ", priority=" + priority +
+                ", priority int=" + priorityInt +
                 '}';
     }
 }

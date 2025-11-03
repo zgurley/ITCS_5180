@@ -1,6 +1,7 @@
 package com.example.assignment12;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -144,6 +145,7 @@ public class MainActivity extends AppCompatActivity implements MainFragment.Entr
 
         if (addLogFragment != null) {
             addLogFragment.setDate(date);
+            Log.d("TAG", "SubmitDate: " + date);
         }
         getSupportFragmentManager().popBackStack();
     }

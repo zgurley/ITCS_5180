@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -153,7 +154,8 @@ public class AddLogFragment extends Fragment {
                 } else {
 
                     SimpleDateFormat dbFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-                    String dateString = dbFormat.format(new Date());
+                    String dateString = dbFormat.format(date);
+                    Log.d("TAG", "AddLogFragmentSubmit: " + dateString);
                     mListener.submitLog(new LogEntry(dateString, name, sleepHrs, sleepQuality, excerciseHrs, weight));
                 }
             }

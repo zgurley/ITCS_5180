@@ -1,4 +1,4 @@
-package com.example.assignment12;
+package com.example.assignment12.fragments;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -10,11 +10,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.room.Room;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.example.assignment12.AppDatabase;
+import com.example.assignment12.LogEntry;
 import com.example.assignment12.databinding.FragmentMainBinding;
 import com.example.assignment12.databinding.EntryListItemBinding;
 
@@ -71,6 +72,13 @@ public class MainFragment extends Fragment {
         entryAdapter = new EntryAdapter();
         recyclerView.setAdapter(entryAdapter);
 
+        binding.buttonAddLog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.goToAddLog();
+            }
+        });
+
 
     }
 
@@ -85,6 +93,7 @@ public class MainFragment extends Fragment {
     public interface EntryListener {
         void goToEntryDetails(LogEntry logEntry);
         void deleteEntry(LogEntry logEntry);
+        void goToAddLog();
     }
 
 
@@ -131,6 +140,7 @@ public class MainFragment extends Fragment {
                     @Override
                     public void onClick(View v) {
                         mListener.deleteEntry(logEntry);
+                        mEntries = db.entryDao().getAll();
                         entryAdapter.notifyDataSetChanged();
                     }
                 });

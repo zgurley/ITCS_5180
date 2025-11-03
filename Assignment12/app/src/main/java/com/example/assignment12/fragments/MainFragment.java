@@ -131,7 +131,7 @@ public class MainFragment extends Fragment {
                 mBinding.textViewName.setText("Name: " + logEntry.getName());
                 mBinding.textViewDate.setText("Date: " + logEntry.getDateStr());
                 mBinding.textViewSleepHours.setText("Sleep Hours: " + String.valueOf(logEntry.getSleepHours()));
-                mBinding.textViewExerciseHours.setText("Excercise Hours: " + String.valueOf(logEntry.getExerciseHrs()));
+                mBinding.textViewExerciseHours.setText("Exercise Hours: " + String.valueOf(logEntry.getExerciseHrs()));
                 mBinding.textViewWeight.setText("Weight: " + String.valueOf(logEntry.getWeight()));
                 mBinding.textViewSleepQuality.setText("Sleep Quality: " + String.valueOf(logEntry.getSleepQuality()));
 

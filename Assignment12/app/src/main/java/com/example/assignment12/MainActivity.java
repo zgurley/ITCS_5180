@@ -12,6 +12,7 @@ import androidx.room.Room;
 import com.example.assignment12.fragments.AddLogFragment;
 import com.example.assignment12.fragments.EntryDetailsFragment;
 import com.example.assignment12.fragments.MainFragment;
+import com.example.assignment12.fragments.MetricsFragment;
 import com.example.assignment12.fragments.SelectDateFragment;
 import com.example.assignment12.fragments.SelectExcerciseHrsFragment;
 import com.example.assignment12.fragments.SelectSleepHrsFragment;
@@ -19,7 +20,10 @@ import com.example.assignment12.fragments.SelectSleepQualityFragment;
 
 import java.util.Date;
 
-public class MainActivity extends AppCompatActivity implements MainFragment.EntryListener, AddLogFragment.AddLogListener, SelectDateFragment.SelectDateListener, SelectSleepHrsFragment.SelectSleepHrsListener, SelectSleepQualityFragment.SelectSleepQualityListener, SelectExcerciseHrsFragment.SelectExcerciseHrsListener {
+public class MainActivity extends AppCompatActivity implements MainFragment.EntryListener,
+        AddLogFragment.AddLogListener, SelectDateFragment.SelectDateListener, SelectSleepHrsFragment.SelectSleepHrsListener,
+        SelectSleepQualityFragment.SelectSleepQualityListener, SelectExcerciseHrsFragment.SelectExcerciseHrsListener,
+        MetricsFragment.MetricsListener {
 
 
     AppDatabase db;
@@ -40,10 +44,6 @@ public class MainActivity extends AppCompatActivity implements MainFragment.Entr
                 .fallbackToDestructiveMigration()
                 .build();
 
-        Date date = new Date(2025,11,2);
-        String datestr = date.toString();
-        db.entryDao().insertAll(new LogEntry(datestr, "Entry 1", 8, 5, 2, 180),
-                new LogEntry(datestr, "Entry 2", 8, 2, 1, 180));
 
         getSupportFragmentManager().beginTransaction().replace(R.id.main, new MainFragment()).commit();
     }
@@ -53,9 +53,16 @@ public class MainActivity extends AppCompatActivity implements MainFragment.Entr
     // Main Fragment Methods
     @Override
     public void goToEntryDetails(LogEntry logEntry) {
+
+        /*
         getSupportFragmentManager().beginTransaction().replace(R.id.main, EntryDetailsFragment.newInstance(logEntry))
                 .addToBackStack(null)
                 .commit();
+
+         */
+
+        getSupportFragmentManager().beginTransaction().replace(R.id.main, new MetricsFragment())
+                .addToBackStack(null).commit();
     }
 
     @Override

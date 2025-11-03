@@ -15,7 +15,9 @@ import android.widget.Toast;
 import com.example.assignment12.LogEntry;
 import com.example.assignment12.databinding.FragmentAddLogBinding;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -149,8 +151,10 @@ public class AddLogFragment extends Fragment {
                 } else if (weight == null) {
                     Toast.makeText(getActivity(), "Enter Weight !!", Toast.LENGTH_SHORT).show();
                 } else {
-                    String dateStr = date.toString();
-                    mListener.submitLog(new LogEntry(dateStr, name, sleepHrs, sleepQuality, excerciseHrs, weight));
+
+                    SimpleDateFormat dbFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+                    String dateString = dbFormat.format(new Date());
+                    mListener.submitLog(new LogEntry(dateString, name, sleepHrs, sleepQuality, excerciseHrs, weight));
                 }
             }
         });

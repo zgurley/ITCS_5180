@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.example.assignment12.LogEntry;
 import com.example.assignment12.databinding.FragmentAddLogBinding;
@@ -29,11 +30,12 @@ public class AddLogFragment extends Fragment {
     private LogEntry mLogEntry;
 
     private Date date;
-    private double sleepHrs;
-    private int sleepQuality;
-    private double excerciseHrs;
+    private Double sleepHrs;
+    private Integer sleepQuality;
+    private Double excerciseHrs;
 
-    private String weight;
+    private Double weight;
+    private String name;
 
 
     public void setDate(Date date) {
@@ -52,7 +54,7 @@ public class AddLogFragment extends Fragment {
         this.excerciseHrs = excerciseHrs;
     }
 
-    public void setWeight(String weight) {
+    public void setWeight(double weight) {
         this.weight = weight;
     }
 
@@ -87,6 +89,9 @@ public class AddLogFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+
+
 
 
         // Set up all buttons
@@ -128,7 +133,25 @@ public class AddLogFragment extends Fragment {
         binding.buttonSubmit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                name = binding.editTextText.getText().toString();
+                weight = Double.parseDouble(binding.editTextNumberDecimal.getText().toString());
 
+                if (date == null) {
+                    Toast.makeText(getActivity(), "Select Date !!", Toast.LENGTH_SHORT).show();
+                } else if (sleepHrs == null) {
+                    Toast.makeText(getActivity(), "Select Sleep Hours !!", Toast.LENGTH_SHORT).show();
+                } else if (sleepQuality == null) {
+                    Toast.makeText(getActivity(), "Select Sleep Quality !!", Toast.LENGTH_SHORT).show();
+                } else if (excerciseHrs == null) {
+                    Toast.makeText(getActivity(), "Select Excercise Hours !!", Toast.LENGTH_SHORT).show();
+                } else if (name == null) {
+                    Toast.makeText(getActivity(), "Enter Name !!", Toast.LENGTH_SHORT).show();
+                } else if (weight == null) {
+                    Toast.makeText(getActivity(), "Enter Weight !!", Toast.LENGTH_SHORT).show();
+                } else {
+                    String dateStr = date.toString();
+                    mListener.submitLog(new LogEntry(dateStr, name, sleepHrs, sleepQuality, excerciseHrs, weight));
+                }
             }
         });
 

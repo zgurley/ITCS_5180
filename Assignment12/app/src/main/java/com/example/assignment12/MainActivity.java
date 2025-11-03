@@ -42,8 +42,8 @@ public class MainActivity extends AppCompatActivity implements MainFragment.Entr
 
         Date date = new Date(2025,11,2);
         String datestr = date.toString();
-        db.entryDao().insertAll(new LogEntry(datestr, "Entry 1", 8, 2, 180),
-                new LogEntry(datestr, "Entry 2", 8, 1, 180));
+        db.entryDao().insertAll(new LogEntry(datestr, "Entry 1", 8, 5, 2, 180),
+                new LogEntry(datestr, "Entry 2", 8, 2, 1, 180));
 
         getSupportFragmentManager().beginTransaction().replace(R.id.main, new MainFragment()).commit();
     }

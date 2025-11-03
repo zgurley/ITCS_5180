@@ -50,4 +50,6 @@ dependencies {
 
     implementation("androidx.room:room-runtime:$roomVersion")
     annotationProcessor("androidx.room:room-compiler:$roomVersion")
+
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }

@@ -6,7 +6,7 @@ import androidx.room.InvalidationTracker;
 import androidx.room.RoomDatabase;
 
 
-@Database(entities = {LogEntry.class}, version=1)
+@Database(entities = {LogEntry.class}, version=2)
 public abstract class AppDatabase  extends RoomDatabase {
 
     public abstract EntryDao entryDao();

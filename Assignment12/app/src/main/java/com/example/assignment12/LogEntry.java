@@ -25,27 +25,31 @@ public class LogEntry implements Serializable {
     @ColumnInfo
     public double sleepHours;
     @ColumnInfo
+    public int sleepQuality;
+    @ColumnInfo
     public double exerciseHrs;
 
     @ColumnInfo
     public double weight;
 
-    public LogEntry(long id, String dateStr, String name, double sleepHours, double exerciseHrs, double weight) {
+    public LogEntry(long id, String dateStr, String name, double sleepHours, int sleepQuality, double exerciseHrs, double weight) {
         this.id = id;
         this.dateStr = dateStr;
         this.name = name;
         this.sleepHours = sleepHours;
         this.exerciseHrs = exerciseHrs;
         this.weight = weight;
+        this.sleepQuality = sleepQuality;
     }
 
 
-    public LogEntry(String dateStr, String name, double sleepHours, double exerciseHrs, double weight) {
+    public LogEntry(String dateStr, String name, double sleepHours, int sleepQuality, double exerciseHrs, double weight) {
         this.dateStr = dateStr;
         this.name = name;
         this.sleepHours = sleepHours;
         this.exerciseHrs = exerciseHrs;
         this.weight = weight;
+        this.sleepQuality = sleepQuality;
     }
 
     public LogEntry(){}
@@ -82,6 +86,14 @@ public class LogEntry implements Serializable {
 
     public void setSleepHours(double sleepHours) {
         this.sleepHours = sleepHours;
+    }
+
+    public double getSleepQuality() {
+        return sleepQuality;
+    }
+
+    public void setSleepQuality(int sleepQuality) {
+        this.sleepQuality = sleepQuality;
     }
 
     public double getExerciseHrs() {

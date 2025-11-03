@@ -19,7 +19,7 @@ import com.example.assignment12.fragments.SelectSleepQualityFragment;
 
 import java.util.Date;
 
-public class MainActivity extends AppCompatActivity implements MainFragment.EntryListener, AddLogFragment.AddLogListener {
+public class MainActivity extends AppCompatActivity implements MainFragment.EntryListener, AddLogFragment.AddLogListener, SelectDateFragment.SelectDateListener, SelectSleepHrsFragment.SelectSleepHrsListener, SelectSleepQualityFragment.SelectSleepQualityListener, SelectExcerciseHrsFragment.SelectExcerciseHrsListener {
 
 
     AppDatabase db;
@@ -98,6 +98,46 @@ public class MainActivity extends AppCompatActivity implements MainFragment.Entr
 
     @Override
     public void cancel() {
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void submitSleepQuality(int sleepQuality) {
+        AddLogFragment addLogFragment = (AddLogFragment) getSupportFragmentManager().findFragmentByTag("AddLogFragment");
+
+        if (addLogFragment != null) {
+            addLogFragment.setSleepQuality(sleepQuality);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void submitSleepHrs(double sleepHrs) {
+        AddLogFragment addLogFragment = (AddLogFragment) getSupportFragmentManager().findFragmentByTag("AddLogFragment");
+
+        if (addLogFragment != null) {
+            addLogFragment.setSleepHrs(sleepHrs);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void submitExcerciseHrs(double excerciseHrs) {
+        AddLogFragment addLogFragment = (AddLogFragment) getSupportFragmentManager().findFragmentByTag("AddLogFragment");
+
+        if (addLogFragment != null) {
+            addLogFragment.setExcerciseHrs(excerciseHrs);
+        }
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void submitDate(Date date) {
+        AddLogFragment addLogFragment = (AddLogFragment) getSupportFragmentManager().findFragmentByTag("AddLogFragment");
+
+        if (addLogFragment != null) {
+            addLogFragment.setDate(date);
+        }
         getSupportFragmentManager().popBackStack();
     }
 

@@ -1,0 +1,55 @@
+package com.example.assignment12;
+
+import android.os.Bundle;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
+
+import java.util.Date;
+
+public class MainActivity extends AppCompatActivity implements MainFragment.EntryListener {
+
+
+    AppDatabase db;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        db = Room.databaseBuilder(this, AppDatabase.class, "task.db")
+                .allowMainThreadQueries()
+                .fallbackToDestructiveMigration()
+                .build();
+
+        Date date = new Date(2025,11,2);
+        String datestr = date.toString();
+        db.entryDao().insertAll(new LogEntry(datestr, "Entry 1", 8, 2, 180),
+                new LogEntry(datestr, "Entry 2", 8, 1, 180));
+
+        getSupportFragmentManager().beginTransaction().replace(R.id.main, new MainFragment()).commit();
+    }
+
+    @Override
+    public void goToEntryDetails(LogEntry logEntry) {
+        getSupportFragmentManager().beginTransaction().replace(R.id.main, EntryDetailsFragment.newInstance(logEntry))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void deleteEntry(LogEntry logEntry) {
+        db.entryDao().delete(logEntry);
+
+    }
+}

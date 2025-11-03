@@ -72,6 +72,13 @@ public class FlowerListFragment extends Fragment {
         flowerAdapter = new FlowerAdapter();
         recyclerView.setAdapter(flowerAdapter);
         flowerAdapter.notifyDataSetChanged();
+
+        binding.button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.goBackToHome();
+            }
+        });
     }
 
     FlowerListListener mListener;
@@ -86,6 +93,8 @@ public class FlowerListFragment extends Fragment {
         ArrayList getFlowerList();
 
         void goToFlowerDetails(Flower flower);
+
+        void goBackToHome();
 
     }
 

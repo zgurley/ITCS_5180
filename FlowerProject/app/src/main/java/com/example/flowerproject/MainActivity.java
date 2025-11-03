@@ -18,7 +18,7 @@ import com.example.flowerproject.models.Flower;
 
 import java.util.ArrayList;
 
-public class MainActivity extends AppCompatActivity implements HomeFragment.HomeListener, FlowerDetailsFragment.FlowerDetailsListener, FlowerListFragment.FlowerListListener {
+public class MainActivity extends AppCompatActivity implements HomeFragment.HomeListener, FlowerDetailsFragment.FlowerDetailsListener, FlowerListFragment.FlowerListListener, ImageFragment.FlowerImageListener {
 
     ArrayList<Flower> flowerList = new ArrayList<>();
 
@@ -76,5 +76,20 @@ public class MainActivity extends AppCompatActivity implements HomeFragment.Home
                 .replace(R.id.main, FlowerDetailsFragment.newInstance(flower))
                 .addToBackStack(null)
                 .commit();
+    }
+
+    @Override
+    public void goBackToHome() {
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void returnToList() {
+        getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void returnToHome() {
+        getSupportFragmentManager().popBackStack();
     }
 }

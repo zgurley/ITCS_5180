@@ -8,13 +8,16 @@ public class Flower implements Serializable {
     String name;
     int imageResourceId;
 
+    String description;
+
     public Flower() {
 
     }
 
-    public Flower(String name, int imageResourceId) {
+    public Flower(String name, int imageResourceId, String description) {
         this.name = name;
         this.imageResourceId = imageResourceId;
+        this.description = description;
     }
 
     public String getName() {
@@ -29,6 +32,14 @@ public class Flower implements Serializable {
         return imageResourceId;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     public void setImageResourceId(int imageResourceId) {
         this.imageResourceId = imageResourceId;
     }
@@ -38,6 +49,7 @@ public class Flower implements Serializable {
         return "Flower{" +
                 "name='" + name + '\'' +
                 ", imageResourceId=" + imageResourceId +
+                ", description='" + description + '\'' +
                 '}';
     }
 }

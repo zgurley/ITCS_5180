@@ -55,6 +55,17 @@ public class FlowerDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        binding.imageViewFlowerImage.setImageResource(flower.getImageResourceId());
+        binding.textViewFlowerDescription.setText(flower.getDescription());
+        binding.textViewFlowerDetailName.setText(flower.getName());
+
+        binding.buttonReturnToList.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.returnToList();
+            }
+        });
     }
 
     FlowerDetailsListener mListener;
@@ -66,7 +77,7 @@ public class FlowerDetailsFragment extends Fragment {
     }
 
     public interface FlowerDetailsListener {
-
+        void returnToList();
 
     }
 }

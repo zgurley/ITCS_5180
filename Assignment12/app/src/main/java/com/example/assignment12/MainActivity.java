@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity implements MainFragment.Entr
                 .build();
 
 
+        db.entryDao().insertAll(new LogEntry("2025/11/05", "Log 2", 8.0, 5, 9.0, 150), new LogEntry("2025/11/07", "Log 3", 4.0, 2, 1.0, 155));
         getSupportFragmentManager().beginTransaction().replace(R.id.main, new MainFragment()).commit();
     }
 

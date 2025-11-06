@@ -45,8 +45,9 @@
         android:id="@+id/textViewCity"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="50dp"
         android:text="TextView"
+        android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -57,7 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
         android:layout_marginTop="32dp"
-        android:text="TextView"
+        android:text="Temperature"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewCity" />
 
@@ -66,7 +67,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Temperature Max"
         app:layout_constraintStart_toStartOf="@+id/textViewTemperature"
         app:layout_constraintTop_toBottomOf="@+id/textViewTemperature" />
 
@@ -75,7 +76,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Temperature Min"
         app:layout_constraintStart_toStartOf="@+id/textViewTemperatureMax"
         app:layout_constraintTop_toBottomOf="@+id/textViewTemperatureMax" />
 
@@ -84,7 +85,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Description"
         app:layout_constraintStart_toStartOf="@+id/textViewTemperatureMin"
         app:layout_constraintTop_toBottomOf="@+id/textViewTemperatureMin" />
 
@@ -93,7 +94,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Humidity"
         app:layout_constraintStart_toStartOf="@+id/textViewDescription"
         app:layout_constraintTop_toBottomOf="@+id/textViewDescription" />
 
@@ -102,7 +103,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Wind Speed"
         app:layout_constraintStart_toStartOf="@+id/textViewHumidity"
         app:layout_constraintTop_toBottomOf="@+id/textViewHumidity" />
 
@@ -127,7 +128,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Wind Degree"
         app:layout_constraintStart_toStartOf="@+id/textViewWindSpeed"
         app:layout_constraintTop_toBottomOf="@+id/textViewWindSpeed" />
 
@@ -136,7 +137,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="TextView"
+        android:text="Cloudiness"
         app:layout_constraintStart_toStartOf="@+id/textViewWindDegree"
         app:layout_constraintTop_toBottomOf="@+id/textViewWindDegree" />
 
@@ -158,10 +159,23 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="36dp"
-        android:layout_height="27dp"
+        android:layout_width="75dp"
+        android:layout_height="75dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
         android:src="@android:drawable/screen_background_light_transparent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textViewCity"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/buttonCheckForecast"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="8dp"
+        android:text="Check Forecast"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

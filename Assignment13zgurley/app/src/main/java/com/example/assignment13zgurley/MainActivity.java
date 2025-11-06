@@ -16,7 +16,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
-public class MainActivity extends AppCompatActivity implements CitiesFragment.CitiesFragmentListener {
+public class MainActivity extends AppCompatActivity implements CitiesFragment.CitiesFragmentListener, CurrentWeatherFragment.CurrentWeatherFragmentListener {
 
     OkHttpClient client;
 
@@ -54,6 +54,14 @@ public class MainActivity extends AppCompatActivity implements CitiesFragment.Ci
     public void gotoCurrentWeather(DataService.City city) {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main, CurrentWeatherFragment.newInstance(city))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void gotoForecast(DataService.City city) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, WeatherForecastFragment.newInstance(city))
                 .addToBackStack(null)
                 .commit();
     }

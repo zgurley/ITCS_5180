@@ -6,6 +6,8 @@ public class Weather {
     public double temp, tempMax, tempMin, windSpeed, windDegree;
     public int humidity, cloundiness;
     public String description;
+
+    public String icon;
     public Weather() {
     }
 
@@ -16,6 +18,8 @@ public class Weather {
         this.humidity = jsonObject.optJSONObject("main").optInt("humidity");
         this.description = jsonObject.optJSONArray("weather")
                 .optJSONObject(0).optString("description");
+        this.icon = jsonObject.optJSONArray("weather")
+                .optJSONObject(0).optString("icon");
         this.windSpeed = jsonObject.optJSONObject("wind").optDouble("speed");
         this.windDegree = jsonObject.optJSONObject("wind").optInt("deg");
         this.cloundiness = jsonObject.optJSONObject("clouds").optInt("all");

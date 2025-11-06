@@ -1,5 +1,6 @@
 package com.example.assignment13zgurley;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -13,6 +14,7 @@ import android.view.ViewGroup;
 
 import com.example.assignment13zgurley.databinding.FragmentCurrentWeatherBinding;
 import com.example.assignment13zgurley.models.DataService;
+import com.squareup.picasso.Picasso;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -62,6 +64,7 @@ public class CurrentWeatherFragment extends Fragment {
                 .addQueryParameter("lat", String.valueOf(latitude) )
                 .addQueryParameter("lon", String.valueOf(longitude))
                 .addQueryParameter("appid", "497d3673e7815ff6a17956c283b13b7c")
+                .addQueryParameter("units", "imperial")
                 .build();
 
 
@@ -72,16 +75,25 @@ public class CurrentWeatherFragment extends Fragment {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
+                Log.d("TAG", "onResponse: fail");
                 e.printStackTrace();
             }
 
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
+//                Log.d("TAG", "onResponse: " + response.body().string());
                 if (response.isSuccessful()) {
-                    //Log.d("TAG", "onResponse: " + response.body().string());
+//                    Log.d("TAG", "onResponse: " + response.body().string());
                     try {
                         JSONObject jsonObject = new JSONObject(response.body().string());
                         mWeather = new Weather(jsonObject);
+
+                        requireActivity().runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                updateUI();
+                            }
+                        });
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
                     }
@@ -104,18 +116,52 @@ public class CurrentWeatherFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         getActivity().setTitle("Current Weather");
 
-        binding.textViewTempValue.setText(String.valueOf(mWeather.temp));
-        binding.textViewMaxTempValue.setText(String.valueOf(mWeather.tempMax));
-        binding.textViewMinTempValue.setText(String.valueOf(mWeather.tempMin));
+        binding.buttonCheckForecast.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mListener.gotoForecast(mCity);
+            }
+        });
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if(mWeather != null) {
+            updateUI();
+        }
+
+    }
+
+    private void updateUI() {
+        String url = "https://openweathermap.org/img/wn/" + mWeather.icon + "@2x.png";
+        Picasso.get().load(url).into(binding.imageView);
+        binding.textViewTempValue.setText(String.valueOf(mWeather.temp + " F"));
+        binding.textViewMaxTempValue.setText(String.valueOf(mWeather.tempMax + " F"));
+        binding.textViewMinTempValue.setText(String.valueOf(mWeather.tempMin + " F"));
         binding.textViewHumidityValue.setText(String.valueOf(mWeather.humidity) + "%");
         binding.textViewCloudinessValue.setText(String.valueOf(mWeather.cloundiness) + "%");
         binding.textViewDescriptionText.setText(mWeather.description);
-        binding.textViewWindDegreeValue.setText(String.valueOf(mWeather.windDegree));
-        binding.textViewWindSpeedValue.setText(String.valueOf(mWeather.windSpeed));
+        binding.textViewWindDegreeValue.setText(String.valueOf(mWeather.windDegree + " degrees"));
+        binding.textViewWindSpeedValue.setText(String.valueOf(mWeather.windSpeed + " miles/hr"));
 
-        binding.textViewCity.setText(mCity.getCity());
+        Log.d("test", "updateUI: " + mCity.getCity());
 
-
-
+        binding.textViewCity.setText(mCity.getCity() + ", " +  mCity.getCountry());
     }
+
+    CurrentWeatherFragmentListener mListener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        mListener = (CurrentWeatherFragmentListener) context;
+    }
+
+    interface CurrentWeatherFragmentListener {
+        void gotoForecast(DataService.City city);
+    }
+
+
 }

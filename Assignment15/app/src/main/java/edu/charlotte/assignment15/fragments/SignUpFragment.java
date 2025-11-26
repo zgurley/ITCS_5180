@@ -16,6 +16,10 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
 
 import edu.charlotte.assignment15.databinding.FragmentSignUpBinding;
 
@@ -31,6 +35,7 @@ public class SignUpFragment extends Fragment {
 
     FragmentSignUpBinding binding;
     FirebaseAuth mAuth;
+    FirebaseFirestore db;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -45,6 +50,7 @@ public class SignUpFragment extends Fragment {
 
 
         mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
 
         binding.buttonCancel.setOnClickListener(new View.OnClickListener() {
@@ -72,7 +78,22 @@ public class SignUpFragment extends Fragment {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
-                                mListener.loginSuccess();
+                                HashMap<String, String> user = new HashMap<>();
+
+                                user.put("name", name);
+
+                                db.collection("Users").document(mAuth.getUid()).set(user).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
+                                        if (task.isSuccessful()) {
+                                            mListener.loginSuccess();
+                                        } else {
+                                            Toast.makeText(getContext(), task.getException().toString(), Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
+                                });
+
+
                             } else {
                                 Toast.makeText(getContext(), task.getException().toString(), Toast.LENGTH_SHORT).show();
                             }

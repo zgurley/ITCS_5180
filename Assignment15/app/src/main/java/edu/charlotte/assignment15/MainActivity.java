@@ -16,11 +16,9 @@ import edu.charlotte.assignment15.fragments.ForumsFragment;
 import edu.charlotte.assignment15.fragments.LoginFragment;
 import edu.charlotte.assignment15.fragments.SignUpFragment;
 
-public class MainActivity extends AppCompatActivity implements LoginFragment.LoginListener, SignUpFragment.SignUpListener, ForumsFragment.ForumsListener {
+public class MainActivity extends AppCompatActivity implements LoginFragment.LoginListener, SignUpFragment.SignUpListener, ForumsFragment.ForumsListener, CreateForumFragment.CreateListener {
 
     private FirebaseAuth mAuth;
-
-
 
 
     @Override
@@ -46,11 +44,6 @@ public class MainActivity extends AppCompatActivity implements LoginFragment.Log
                     .replace(R.id.main, new LoginFragment())
                     .commit();
         }
-
-
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.main, new LoginFragment())
-                .commit();
     }
 
     @Override
@@ -90,5 +83,15 @@ public class MainActivity extends AppCompatActivity implements LoginFragment.Log
     @Override
     public void addForum() {
         getSupportFragmentManager().beginTransaction().replace(R.id.main, new CreateForumFragment()).addToBackStack(null).commit();
+    }
+
+    @Override
+    public void sumbit() {
+        getSupportFragmentManager().beginTransaction().replace(R.id.main, new ForumsFragment()).commit();
+    }
+
+    @Override
+    public void cancel() {
+        getSupportFragmentManager().popBackStack();
     }
 }

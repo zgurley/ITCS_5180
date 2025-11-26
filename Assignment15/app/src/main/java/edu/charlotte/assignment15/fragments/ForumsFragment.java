@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import edu.charlotte.assignment15.Forum;
+import edu.charlotte.assignment15.R;
 import edu.charlotte.assignment15.databinding.ForumRowItemBinding;
 import edu.charlotte.assignment15.databinding.FragmentForumsBinding;
 
@@ -113,8 +114,6 @@ public class ForumsFragment extends Fragment {
 
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
-
-        getData();
 
         recyclerView = binding.recyclerView;
         recyclerView.setHasFixedSize(true);
@@ -213,6 +212,24 @@ public class ForumsFragment extends Fragment {
 
 
                 itemBinding.textViewForumLikesDate.setText(numLikes + " Likes | " + date);
+
+
+                itemBinding.imageViewLike.setImageResource(R.drawable.like_not_favorite);
+
+                if (forum.getCreatorID() == mAuth.getUid()) {
+                    itemBinding.imageViewDelete.setVisibility(View.VISIBLE);
+                    itemBinding.imageViewDelete.setImageResource(R.drawable.rubbish_bin);
+
+                    itemBinding.imageViewDelete.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            db.collection("Forums").document(forum.getFormID()).delete();
+                            getData();
+                        }
+                    });
+                } else {
+                    itemBinding.imageViewDelete.setVisibility(View.INVISIBLE);
+                }
 
 
 

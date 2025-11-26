@@ -8,11 +8,20 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+import edu.charlotte.assignment15.fragments.CreateForumFragment;
 import edu.charlotte.assignment15.fragments.ForumsFragment;
 import edu.charlotte.assignment15.fragments.LoginFragment;
 import edu.charlotte.assignment15.fragments.SignUpFragment;
 
-public class MainActivity extends AppCompatActivity implements LoginFragment.LoginListener, SignUpFragment.SignUpListener {
+public class MainActivity extends AppCompatActivity implements LoginFragment.LoginListener, SignUpFragment.SignUpListener, ForumsFragment.ForumsListener {
+
+    private FirebaseAuth mAuth;
+
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +33,20 @@ public class MainActivity extends AppCompatActivity implements LoginFragment.Log
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        mAuth = FirebaseAuth.getInstance();
+
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if(currentUser != null){
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.main, new ForumsFragment())
+                    .commit();
+        } else {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.main, new LoginFragment())
+                    .commit();
+        }
+
 
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main, new LoginFragment())
@@ -49,5 +72,23 @@ public class MainActivity extends AppCompatActivity implements LoginFragment.Log
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main, new LoginFragment())
                 .commit();
+    }
+
+    @Override
+    public void logout() {
+        mAuth.signOut();
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, new LoginFragment())
+                .commit();
+    }
+
+    @Override
+    public void goToForum() {
+
+    }
+
+    @Override
+    public void addForum() {
+        getSupportFragmentManager().beginTransaction().replace(R.id.main, new CreateForumFragment()).addToBackStack(null).commit();
     }
 }

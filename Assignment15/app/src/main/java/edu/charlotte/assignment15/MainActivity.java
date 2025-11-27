@@ -12,11 +12,16 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 import edu.charlotte.assignment15.fragments.CreateForumFragment;
+import edu.charlotte.assignment15.fragments.ForumFragment;
 import edu.charlotte.assignment15.fragments.ForumsFragment;
 import edu.charlotte.assignment15.fragments.LoginFragment;
 import edu.charlotte.assignment15.fragments.SignUpFragment;
 
-public class MainActivity extends AppCompatActivity implements LoginFragment.LoginListener, SignUpFragment.SignUpListener, ForumsFragment.ForumsListener, CreateForumFragment.CreateListener {
+public class MainActivity extends AppCompatActivity implements LoginFragment.LoginListener,
+        SignUpFragment.SignUpListener,
+        ForumsFragment.ForumsListener,
+        CreateForumFragment.CreateListener,
+        ForumFragment.ForumListener {
 
     private FirebaseAuth mAuth;
 
@@ -76,8 +81,11 @@ public class MainActivity extends AppCompatActivity implements LoginFragment.Log
     }
 
     @Override
-    public void goToForum() {
-
+    public void goToForum(String forumID) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, ForumFragment.newInstance(forumID))
+                .addToBackStack(null)
+                .commit();
     }
 
     @Override
@@ -93,5 +101,12 @@ public class MainActivity extends AppCompatActivity implements LoginFragment.Log
     @Override
     public void cancel() {
         getSupportFragmentManager().popBackStack();
+    }
+
+    @Override
+    public void goToForums() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.main, new ForumsFragment())
+                .commit();
     }
 }

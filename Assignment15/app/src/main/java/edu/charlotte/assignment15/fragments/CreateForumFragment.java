@@ -20,6 +20,10 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 
+import org.checkerframework.checker.units.qual.A;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -70,15 +74,18 @@ public class CreateForumFragment extends Fragment {
                 } else if (description.isEmpty()){
                     Toast.makeText(getActivity(), "Enter valid description!", Toast.LENGTH_SHORT).show();
                 } else {
-                    HashMap<String, String> forum = new HashMap<>();
+                    HashMap<String, Object> forum = new HashMap<>();
 
                     forum.put("title", title);
                     forum.put("description", description);
                     forum.put("creatorID", mAuth.getUid());
 
-                    Date date = new Date();
+                    forum.put("likedUsers", new ArrayList<>());
 
-                    forum.put("date", date.toString());
+
+                    SimpleDateFormat formatter = new SimpleDateFormat("MM-dd-yyyy hh:mm a");
+                    Date date = new Date();
+                    forum.put("date", formatter.format(date));
                     forum.put("creatorName", name);
 
                     db.collection("Forums").add(forum).addOnCompleteListener(new OnCompleteListener<DocumentReference>() {

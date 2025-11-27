@@ -6,18 +6,19 @@ public class Forum {
     String title, creatorID, creatorName, description, date, formID;
 
 
-    ArrayList<String> likedUsers = new ArrayList<>();
+    ArrayList<String> likedUsers;
 
     public Forum() {
 
     }
-    public Forum(String title, String creatorID, String creatorName, String description, String date, String formID) {
+    public Forum(String title, String creatorID, String creatorName, String description, String date, ArrayList<String> likedUsers, String formID) {
         this.title = title;
         this.creatorID = creatorID;
         this.creatorName = creatorName;
         this.description = description;
         this.date = date;
         this.formID = formID;
+        this.likedUsers = likedUsers;
     }
 
     public String getTitle() {
@@ -81,9 +82,11 @@ public class Forum {
         return "Forum{" +
                 "title='" + title + '\'' +
                 ", creatorID='" + creatorID + '\'' +
+                ", creatorName='" + creatorName + '\'' +
                 ", description='" + description + '\'' +
                 ", date='" + date + '\'' +
                 ", formID='" + formID + '\'' +
+                ", likedUsers=" + likedUsers +
                 '}';
     }
 }

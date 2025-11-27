@@ -16,7 +16,9 @@ import android.view.ViewGroup;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.EventListener;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -160,8 +162,9 @@ public class ForumsFragment extends Fragment {
                                 String description = data.get("description").toString();
                                 String date = data.get("date").toString();
                                 String formID = document.getId();
+                                ArrayList<String> likedUsers = (ArrayList<String>) data.get("likedUsers");
 
-                                Forum forum = new Forum(title, creatorID, creatorName, description, date, formID);
+                                Forum forum = new Forum(title, creatorID, creatorName, description, date, likedUsers, formID);
                                 mForums.add(forum);
 
                             }
@@ -203,11 +206,18 @@ public class ForumsFragment extends Fragment {
 
             public void bind(Forum forum) {
                 // TODO setup list item UI
-                itemBinding.textViewForumCreatedBy.setText(forum.getCreatorID());
+                itemBinding.textViewForumCreatedBy.setText(forum.getCreatorName());
                 itemBinding.textViewForumTitle.setText(forum.getTitle());
                 itemBinding.textViewForumText.setText(forum.getDescription());
 
-                int numLikes = forum.getLikedUsers().size();
+                int numLikes;
+                if (forum.getLikedUsers() != null) {
+                    numLikes = forum.getLikedUsers().size();
+                } else {
+                    numLikes = 0;
+                }
+
+
                 String date = forum.getDate();
 
 
@@ -216,7 +226,9 @@ public class ForumsFragment extends Fragment {
 
                 itemBinding.imageViewLike.setImageResource(R.drawable.like_not_favorite);
 
-                if (forum.getCreatorID() == mAuth.getUid()) {
+                itemBinding.imageViewDelete.setVisibility(View.GONE);
+
+                if (forum.getCreatorID().equals(mAuth.getUid())) {
                     itemBinding.imageViewDelete.setVisibility(View.VISIBLE);
                     itemBinding.imageViewDelete.setImageResource(R.drawable.rubbish_bin);
 
@@ -227,12 +239,42 @@ public class ForumsFragment extends Fragment {
                             getData();
                         }
                     });
-                } else {
-                    itemBinding.imageViewDelete.setVisibility(View.INVISIBLE);
                 }
 
 
+                if (forum.getLikedUsers().contains(mAuth.getUid())) {
+                    itemBinding.imageViewLike.setImageResource(R.drawable.like_favorite);
+                } else {
+                    itemBinding.imageViewLike.setImageResource(R.drawable.like_not_favorite);
+                }
 
+
+                itemBinding.imageViewLike.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        DocumentReference docRef = db.collection("Forums")
+                                .document(forum.getFormID());
+
+                        if (forum.getLikedUsers().contains(mAuth.getUid())) {
+                            docRef.update("likedUsers", FieldValue.arrayRemove(mAuth.getUid()));
+
+                        } else {
+                            docRef.update("likedUsers", FieldValue.arrayUnion(mAuth.getUid()));
+                        }
+
+                        getData();
+                    }
+                });
+
+
+
+
+                itemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mListener.goToForum(forum.getFormID());
+                    }
+                });
 
             }
         }
@@ -249,7 +291,7 @@ public class ForumsFragment extends Fragment {
 
     public interface ForumsListener {
         void logout();
-        void goToForum();
+        void goToForum(String formID);
         void addForum();
     }
 
